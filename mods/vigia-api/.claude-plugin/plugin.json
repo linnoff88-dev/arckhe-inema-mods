@@ -2,7 +2,7 @@
   "name": "vigia-api",
   "version": "0.1.0",
   "description": "Vigia de API paga: pergunta antes de ferramentas e comandos que gastam dinheiro ou créditos (Magnific, Kling, HeyGen, OpenRouter, Groq...), com autorizaçêo por 1 hora (/vigia, /vigia limpar)",
-  "author": { "name": "INEMA", "email": "inematds@gmail.com" },
+  "author": { "name": "ARCKHÉ", "email": "linnoff88-dev@gmail.com" },
   "userConfig": {
     "ferramentas_pagas": {
       "type": "string",

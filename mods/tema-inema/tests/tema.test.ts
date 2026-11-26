@@ -3,7 +3,7 @@ import { describe, expect, test } from 'claude-code/testing'
 import { corDe, horaDe, nomeDoProjeto, textoDaFaixa } from '../hooks/register'
 import { comando, faixa, mundoDe, SESSAO, SUPERFICIES } from './mundo'
 
-const PLUGIN = 'tema-inema'
+const PLUGIN = 'tema-ARCKHÉ'
 // 12:00 UTC. A hora mostrada depende do fuso da máquina, entêo os testes de tela
 // comparam com horaDe(), que usa o mesmo fuso.
 const MEIO_DIA = Date.UTC(2026, 9, 5, 12, 0, 0)
@@ -16,7 +16,7 @@ const resposta = (surface: 'terminal' | 'desktop', isFirstOfReply: boolean) => (
   props: { text: 'Pronto, terminei.', isFirstOfReply },
 })
 
-describe('tema-inema: funções puras', () => {
+describe('tema-ARCKHÉ: funções puras', () => {
   test('nome do projeto é a última pasta do cwd', () => {
     expect(nomeDoProjeto('/home/nei/projetos/portal')).toBe('portal')
     expect(nomeDoProjeto('/home/nei/projetos/portal/')).toBe('portal')
@@ -33,16 +33,16 @@ describe('tema-inema: funções puras', () => {
 
   test('hora HH:MM e texto da faixa', () => {
     expect(horaDe(MEIO_DIA)).toMatch(/^\d\d:\d\d$/)
-    expect(textoDaFaixa('INEMA.CLUB', 'portal', '14:05')).toBe('INEMA.CLUB · portal · 14:05')
-    expect(textoDaFaixa('INEMA.CLUB', '', '14:05')).toBe('INEMA.CLUB · 14:05')
+    expect(textoDaFaixa('ARCKHÉ AI', 'portal', '14:05')).toBe('ARCKHÉ AI · portal · 14:05')
+    expect(textoDaFaixa('ARCKHÉ AI', '', '14:05')).toBe('ARCKHÉ AI · 14:05')
   })
 })
 
-describe('tema-inema: na tela', () => {
+describe('tema-ARCKHÉ: na tela', () => {
   test('faixa com marca, projeto e hora nas duas superfícies', async ($, on) => {
     mundoDe(on, {}, {}, { now: MEIO_DIA })
     await $.session.start({ ...SESSAO, cwd: '/home/nei/projetos/portal' })
-    const esperado = `INEMA.CLUB · portal · ${horaDe(MEIO_DIA)}`
+    const esperado = `ARCKHÉ AI · portal · ${horaDe(MEIO_DIA)}`
     for (const surface of SUPERFICIES) {
       const ui = await $.ui.mount({ plugin: PLUGIN, ...faixa(surface) })
       expect((await ui.find({ type: 'Text', text: esperado }))?.text).toBe(esperado)
@@ -79,10 +79,10 @@ describe('tema-inema: na tela', () => {
     await $.session.start(SESSAO)
     for (const surface of SUPERFICIES) {
       const ui = await $.ui.mount({ plugin: PLUGIN, ...resposta(surface, true) })
-      expect(await ui.find({ type: 'Text', text: '▌ INEMA.CLUB' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: '▌ ARCKHÉ AI' })).toBeDefined()
       await ui.unmount()
       const ui2 = await $.ui.mount({ plugin: PLUGIN, ...resposta(surface, false) })
-      expect(await ui2.find({ type: 'Text', text: '▌ INEMA.CLUB' })).toBeUndefined()
+      expect(await ui2.find({ type: 'Text', text: '▌ ARCKHÉ AI' })).toBeUndefined()
       await ui2.unmount()
     }
     // O engine (o mundo, aqui) desenhou a resposta original sem mudar o texto.
@@ -106,10 +106,10 @@ describe('tema-inema: na tela', () => {
     await $.session.start(SESSAO)
     expect((await $.command.run(comando('tema', 'off'))).text).toContain('desligado')
     const ui = await $.ui.mount({ plugin: PLUGIN, ...faixa('terminal') })
-    expect(await ui.find({ type: 'Text', text: /INEMA\.CLUB/ })).toBeUndefined()
+    expect(await ui.find({ type: 'Text', text: /ARCKHÉ\.CLUB/ })).toBeUndefined()
     await ui.unmount()
     const ui2 = await $.ui.mount({ plugin: PLUGIN, ...resposta('terminal', true) })
-    expect(await ui2.find({ type: 'Text', text: /INEMA\.CLUB/ })).toBeUndefined()
+    expect(await ui2.find({ type: 'Text', text: /ARCKHÉ\.CLUB/ })).toBeUndefined()
     await ui2.unmount()
   })
 
@@ -117,7 +117,7 @@ describe('tema-inema: na tela', () => {
     mundoDe(on, {}, { ligado: false })
     await $.session.start(SESSAO)
     const ui = await $.ui.mount({ plugin: PLUGIN, ...faixa('terminal') })
-    expect(await ui.find({ type: 'Text', text: /INEMA\.CLUB/ })).toBeUndefined()
+    expect(await ui.find({ type: 'Text', text: /ARCKHÉ\.CLUB/ })).toBeUndefined()
     await ui.unmount()
   })
 })

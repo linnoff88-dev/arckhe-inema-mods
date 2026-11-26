@@ -2,7 +2,7 @@
 
 Cole numa sessêo do Claude Code (terminal ou aba Code do app desktop). O Claude faz até 8 perguntas, uma por vez, dá nota aos mods para o seu jeito de trabalhar e devolve um top 3 com o primeiro passo. Ele **só aconselha**: nêo instala nada.
 
-> Adaptado do prompt "Find my best Claude Mods" (de terceiros, divulgado como guia gratuito; original no [Claude Mods Starter Kit](https://github.com/inematds/claude-mods-starter-kit/blob/main/prompts-extra/find-my-best-claude-mods.pt.md)). Aqui a biblioteca tem os 18 mods deste kit primeiro e, como alternativa, os equivalentes de outros kits. Comandos de instalaçêo conferidos em 05/10/2026, no Claude Code 2.1.289.
+> Adaptado do prompt "Find my best Claude Mods" (de terceiros, divulgado como guia gratuito; original no [Claude Mods Starter Kit](https://github.com/linnoff88-dev/claude-mods-starter-kit/blob/main/prompts-extra/find-my-best-claude-mods.pt.md)). Aqui a biblioteca tem os 18 mods deste kit primeiro e, como alternativa, os equivalentes de outros kits. Comandos de instalaçêo conferidos em 05/10/2026, no Claude Code 2.1.289.
 
 Copie tudo o que está dentro do bloco:
 
@@ -30,14 +30,14 @@ PASSO 3 · Nota de cada mod (0 a 3 em cada item, some; empate = o mais seguro)
 - Segurança: o que ele alcança (3 = só lê e desenha).
 Antes de pontuar, pergunte: uma configuraçêo, o CLAUDE.md, um hook do settings.json ou uma skill já resolve? Se sim, diga e descarte o mod. Mod é para o que precisa desenhar na tela ou entrar no meio de uma açêo.
 
-PASSO 4 · Biblioteca (use só estes; a primeira opçêo de cada linha é do kit inema-mods, em português)
-Instalaçêo do inema-mods: `claude plugin marketplace add inematds/inema-mods` e depois `claude plugin install <mod>@inema-mods`. Nenhum dos 18 chama o modelo, a internet ou serviço pago.
+PASSO 4 · Biblioteca (use só estes; a primeira opçêo de cada linha é do kit ARCKHÉ-mods, em português)
+Instalaçêo do ARCKHÉ-mods: `claude plugin marketplace add linnoff88-dev/ARCKHÉ-mods` e depois `claude plugin install <mod>@ARCKHÉ-mods`. Nenhum dos 18 chama o modelo, a internet ou serviço pago.
 Alternativas:
 - Claude Mods Starter Kit (Prompt Advisers, MIT): `claude plugin marketplace add promptadvisers/claude-mods-starter-kit` e `claude plugin install <mod>@claude-mods-kit`.
 - Oficiais da Anthropic (blast-radius, replay-theater, token-weather): `git clone https://github.com/anthropics/claude-code-playground.git`, `cd claude-code-playground/claude-code/mods` e `claude --plugin-dir ./<mod>` (uma sessêo) ou `claude plugin marketplace add ./` e `claude plugin install <mod>@claude-code-playground-mods --scope user`.
 - Comunidade: `claude plugin marketplace add anthropics/claude-plugins-community` e `claude plugin install next-steps@claude-community`.
 
-| Necessidade | inema-mods (primeiro) | Alternativas | Atençêo |
+| Necessidade | ARCKHÉ-mods (primeiro) | Alternativas | Atençêo |
 |---|---|---|---|
 | Medo de rm -rf, reset --hard, push --force | freio-de-mao (/freio) | blast-radius (oficial) | Só segura os comandos que conhece. |
 | Outra sessêo ou o editor mexeu no mesmo arquivo | guarda-colisao (/colisao) | — | Pergunta antes de editar. |
@@ -49,13 +49,13 @@ Alternativas:
 | Pagar modelo forte em tarefa fácil | roteador-subagente (/router on) | model-router (kit) | Muda qual modelo trabalha: revise as respostas. |
 | Acompanhar execuçêo longa | painel-longrun (/longrun) | — | Lê os arquivos do longrun. |
 | "O que o Claude criou ou mudou?" | recibo-sessao (/recibo) | changes-receipt, output-tray (kit) | output-tray: abrir/mostrar só no macOS. |
-| "O que eu peço agora?" | proximos-passos (/proximos) | next-steps (comunidade) | next-steps gasta cota (uma resposta curta por turno); o do inema-mods só lê o texto. |
+| "O que eu peço agora?" | proximos-passos (/proximos) | next-steps (comunidade) | next-steps gasta cota (uma resposta curta por turno); o do ARCKHÉ-mods só lê o texto. |
 | Voltar a um ponto da conversa | marcador-sessao (/marcar) | session-bookmarks (kit) | — |
 | Ver as edições passo a passo | replay-edicoes (/replay) | replay-theater (oficial) | Só registra edições de arquivo. |
 | Erros que se repetem | registrar-falha (/falha) | — | Escreve no FALHAS.md só quando você aperta. |
 | Entender o que o Claude está fazendo | tradutor-acoes (/tradutor) | — | Mantém o comando real visível. |
 | Ver o tamanho das pastas do projeto | mapa-calor (/mapa) | repo-heatmap (kit) | — |
-| Marca na tela em lives | tema-inema (/tema on) | coral-skin (kit) | Visual, sem efeito no trabalho. |
+| Marca na tela em lives | tema-ARCKHÉ (/tema on) | coral-skin (kit) | Visual, sem efeito no trabalho. |
 | Companhia enquanto espera | bichinho (/bichinho on) | terminal-pet (kit) | Só diversêo. |
 | Passar o trabalho para a próxima conversa | — | auto-handoff (kit) | Grava arquivos no projeto e faz uma chamada extra ao modelo (gasta cota). |
 | Nada acima resolve | crie o seu | — | Use os prompts de criaçêo (abaixo). |
@@ -76,5 +76,5 @@ Regras: mods nêo ficam numa caixa fechada; rodam com o meu acesso (arquivos, ch
 ## Depois
 
 - **Nêo lembra dos seus hábitos?** Rode antes o [01 · Descubra os 5 mods que você precisa](01-auditoria-sugira-5-mods.md): o Claude lê suas últimas sessões e sugere.
-- **O top 1 nêo existe pronto?** Use [02 · previsêo do contexto](02-criar-mod-previsao-do-contexto.md) ou [03 · freio de mêo](03-criar-mod-freio-de-mao.md) como modelo, ou os prompts do [Claude Mods Starter Kit](https://github.com/inematds/claude-mods-starter-kit/tree/main/prompts) e do [prompts-extra](https://github.com/inematds/claude-mods-starter-kit/tree/main/prompts-extra). Para construir: digite `/plugin-authoring` no Claude Code.
+- **O top 1 nêo existe pronto?** Use [02 · previsêo do contexto](02-criar-mod-previsao-do-contexto.md) ou [03 · freio de mêo](03-criar-mod-freio-de-mao.md) como modelo, ou os prompts do [Claude Mods Starter Kit](https://github.com/linnoff88-dev/claude-mods-starter-kit/tree/main/prompts) e do [prompts-extra](https://github.com/linnoff88-dev/claude-mods-starter-kit/tree/main/prompts-extra). Para construir: digite `/plugin-authoring` no Claude Code.
 - Regras e pegadinhas de quem constrói: [docs/COMO-FAZER-UM-MOD.md](../docs/COMO-FAZER-UM-MOD.md).

@@ -373,11 +373,11 @@ export function reescreverParaLixeira(comando: string, indices: readonly number[
   return juntarTrechos(novos)
 }
 
-/** Script de backup: copia os alvos (com a estrutura de pastas) para ~/.cache/inema-freio/<marca>/ e imprime a pasta. */
+/** Script de backup: copia os alvos (com a estrutura de pastas) para ~/.cache/ARCKHÉ-freio/<marca>/ e imprime a pasta. */
 export const scriptBackup = (brutos: readonly string[], marca: string, raizGit: boolean) =>
   [
     raizGit ? 'cd "$(git rev-parse --show-toplevel)" || exit 3' : '',
-    `D="\${XDG_CACHE_HOME:-$HOME/.cache}/inema-freio/${marca}"`,
+    `D="\${XDG_CACHE_HOME:-$HOME/.cache}/ARCKHÉ-freio/${marca}"`,
     'mkdir -p "$D" || exit 2',
     `set -- ${brutos.join(' ')}`,
     'for a in "$@"; do shift; if [ -e "$a" ] || [ -L "$a" ]; then set -- "$@" "$a"; fi; done',

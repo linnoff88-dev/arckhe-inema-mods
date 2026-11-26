@@ -1,12 +1,12 @@
-# inema-mods — INEMA kit of Claude Code mods
+# ARCKHÉ-mods — ARCKHÉ kit of Claude Code mods
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![inema-mods — INEMA kit of Claude Code mods](guia/assets/banner-en.jpg)](https://inematds.github.io/inema-mods/guia/en/)
+[![ARCKHÉ-mods — ARCKHÉ kit of Claude Code mods](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 ## 📖 User guide
 
-Full guide (landing + step by step): **https://inematds.github.io/inema-mods/guia/en/**
+Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
 
 **18 ready-made mods, with Portuguese names and commands**, for Claude Code: protections against damage, a context panel, a receipt of what was created and more. Each mod is an accessory: you turn it on, use it and turn it off whenever you want, without touching the engine.
 
@@ -17,14 +17,14 @@ Tested on **Claude Code 2.1.289** (terminal and desktop app). The mods API is st
 ## Install (2 commands)
 
 ```bash
-claude plugin marketplace add inematds/inema-mods
-claude plugin install freio-de-mao@inema-mods
+claude plugin marketplace add linnoff88-dev/ARCKHÉ-mods
+claude plugin install freio-de-mao@ARCKHÉ-mods
 ```
 
 Replace `freio-de-mao` (handbrake) with the mod you want (table below). Then open a new session or type `/reload-plugins`.
 
 - Only in this project: add `--scope project`.
-- See what a mod does before installing: `claude plugin details freio-de-mao@inema-mods`, or read `mods/freio-de-mao/hooks/register.tsx`.
+- See what a mod does before installing: `claude plugin details freio-de-mao@ARCKHÉ-mods`, or read `mods/freio-de-mao/hooks/register.tsx`.
 - Adjust options (thresholds, lists): `/config` inside Claude Code.
 
 ## The 18 mods
@@ -64,7 +64,7 @@ Replace `freio-de-mao` (handbrake) with the mod you want (table below). Then ope
 |---|---|---|
 | [tradutor-acoes](mods/tradutor-acoes) (action translator) | Explains each action in plain language ("Editing file X"), without hiding the real command | `/tradutor` |
 | [mapa-calor](mods/mapa-calor) (heat map) | A map of the project folders by count/size | `/mapa` |
-| [tema-inema](mods/tema-inema) (INEMA theme) | A footer with brand, project and time, for live streams | `/tema on` |
+| [tema-ARCKHÉ](mods/tema-ARCKHÉ) (ARCKHÉ theme) | A footer with brand, project and time, for live streams | `/tema on` |
 | [bichinho](mods/bichinho) (little pet) | A little pet that "eats" the files you read (just for fun) | `/bichinho on` |
 
 Each folder has a README with the mod's commands, options and **honest limits**.
@@ -73,7 +73,7 @@ Each folder has a README with the mod's commands, options and **honest limits**.
 
 ```bash
 bash scripts/mods-off.sh            # turns off all plugins
-bash scripts/mods-off.sh --inema    # removes only the mods from this kit
+bash scripts/mods-off.sh --ARCKHÉ    # removes only the mods from this kit
 bash scripts/mods-doctor.sh         # tells you which mods your version still accepts
 ```
 
@@ -108,8 +108,8 @@ Rules and API gotchas, learned in practice: [docs/COMO-FAZER-UM-MOD.md](docs/COM
 
 ### When Claude Code updates
 
-Run `bash scripts/mods-doctor.sh`. If a mod breaks, turn it off with `claude plugin disable <name>@inema-mods` and check whether the kit has a new version (`claude plugin marketplace update inema-mods`).
+Run `bash scripts/mods-doctor.sh`. If a mod breaks, turn it off with `claude plugin disable <name>@ARCKHÉ-mods` and check whether the kit has a new version (`claude plugin marketplace update ARCKHÉ-mods`).
 
 ---
 
-Made by [INEMA.CLUB](https://inema.club): open and free content about AI.
+Made by [ARCKHÉ AI](https://ARCKHÉ AI): open and free content about AI.

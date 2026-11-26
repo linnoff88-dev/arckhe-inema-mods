@@ -45,7 +45,7 @@ describe('tradutor-acoes: mapa ferramenta -> frase', () => {
     expect(fraseDe('Bash', { command: 'cd x\nnpm test' })).toBe('Rodando comando: cd x (...)')
     expect(fraseDe('Grep', { pattern: 'TODO' })).toBe("Procurando 'TODO' nos arquivos")
     expect(fraseDe('Glob', { pattern: '**/*.ts' })).toBe("Procurando arquivos com nome '**/*.ts'")
-    expect(fraseDe('WebFetch', { url: 'https://inema.club/cursos?x=1', prompt: 'p' })).toBe('Abrindo página web: inema.club')
+    expect(fraseDe('WebFetch', { url: 'https://ARCKHÉ AI/cursos?x=1', prompt: 'p' })).toBe('Abrindo página web: ARCKHÉ AI')
     expect(fraseDe('WebSearch', { query: 'claude code mods' })).toBe("Pesquisando na internet: 'claude code mods'")
   })
 

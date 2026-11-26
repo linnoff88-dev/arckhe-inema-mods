@@ -2,7 +2,7 @@
   "name": "roteador-subagente",
   "version": "0.1.0",
   "description": "Roteador de subagente: escolhe o modelo de cada subagente (Explore no haiku, general-purpose no sonnet...) sem mexer em modelo pedido explicitamente (/router on|off|sonnet|haiku|opus|status)",
-  "author": { "name": "INEMA", "email": "inematds@gmail.com" },
+  "author": { "name": "ARCKHÉ", "email": "linnoff88-dev@gmail.com" },
   "types": "./types/index.d.ts",
   "userConfig": {
     "mapa": {

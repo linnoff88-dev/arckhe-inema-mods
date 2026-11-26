@@ -2,7 +2,7 @@
   "name": "guarda-colisao",
   "version": "0.1.0",
   "description": "Guarda de colisêo: antes de editar, avisa se o arquivo foi mudado fora desta sessêo (outra sessêo, você no editor, outro programa) e pergunta o que fazer (/colisao)",
-  "author": { "name": "INEMA", "email": "inematds@gmail.com" },
+  "author": { "name": "ARCKHÉ", "email": "linnoff88-dev@gmail.com" },
   "types": "./types/index.d.ts",
   "userConfig": {
     "sem_tela": {

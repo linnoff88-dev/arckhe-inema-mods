@@ -1,20 +1,20 @@
 {
-  "name": "tema-inema",
+  "name": "tema-ARCKHÉ",
   "version": "0.1.0",
-  "description": "Identidade visual para lives: faixa 'INEMA.CLUB · projeto · hora' acima do prompt e destaque na cor da marca nas respostas (/tema on|off)",
-  "author": { "name": "INEMA", "email": "inematds@gmail.com" },
+  "description": "Identidade visual para lives: faixa 'ARCKHÉ AI · projeto · hora' acima do prompt e destaque na cor da marca nas respostas (/tema on|off)",
+  "author": { "name": "ARCKHÉ", "email": "linnoff88-dev@gmail.com" },
   "types": "./types/index.d.ts",
   "userConfig": {
     "texto": {
       "type": "string",
       "title": "Texto da marca",
       "description": "O que aparece no começo da faixa acima do prompt.",
-      "default": "INEMA.CLUB"
+      "default": "ARCKHÉ AI"
     },
     "cor": {
       "type": "string",
       "title": "Cor da marca",
-      "description": "Cor da faixa e do destaque. ambar é o laranja-amarelado da INEMA.",
+      "description": "Cor da faixa e do destaque. ambar é o laranja-amarelado da ARCKHÉ.",
       "default": "ambar",
       "options": ["ambar", "amarelo", "ciano", "magenta", "verde", "azul"]
     },

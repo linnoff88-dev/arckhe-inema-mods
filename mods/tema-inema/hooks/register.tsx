@@ -1,13 +1,13 @@
-// tema-inema — identidade visual para lives e gravações: uma faixa curta acima do prompt
-// "INEMA.CLUB · <projeto> · <hora>" na cor da marca e, opcionalmente, um destaque na
+// tema-ARCKHÉ — identidade visual para lives e gravações: uma faixa curta acima do prompt
+// "ARCKHÉ AI · <projeto> · <hora>" na cor da marca e, opcionalmente, um destaque na
 // mesma cor nas respostas do Claude (uma linha de marca no começo de cada resposta, ou
 // uma moldura). Só muda o desenho na tela; o que o modelo lê nêo muda. /tema on|off.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-const ligado = atom({ plugin: 'tema-inema', key: 'ligado' } as const, true)
-const projeto = atom({ plugin: 'tema-inema', key: 'projeto' } as const, '')
-const hora = atom({ plugin: 'tema-inema', key: 'hora' } as const, '')
+const ligado = atom({ plugin: 'tema-ARCKHÉ', key: 'ligado' } as const, true)
+const projeto = atom({ plugin: 'tema-ARCKHÉ', key: 'projeto' } as const, '')
+const hora = atom({ plugin: 'tema-ARCKHÉ', key: 'hora' } as const, '')
 
 const CHAVE_LIGADO = 'ligado'
 
@@ -51,7 +51,7 @@ async function carregar($: EngineInterface, cwd: string) {
 }
 
 export const register: Register = (on, options) => {
-  const marca = String(options.texto ?? 'INEMA.CLUB').trim() || 'INEMA.CLUB'
+  const marca = String(options.texto ?? 'ARCKHÉ AI').trim() || 'ARCKHÉ AI'
   const cor = corDe(options.cor)
   const destaque = String(options.destaque ?? 'linha')
 

@@ -2,7 +2,7 @@
   "name": "modo-gravacao",
   "version": "0.1.0",
   "description": "Modo gravaçêo para lives e vídeos: mascara na tela e-mails, tokens, IPs, telefones, CPF/CNPJ, valores e a pasta do usuário (/gravar on|off). Reduz o risco, nêo garante.",
-  "author": { "name": "INEMA", "email": "inematds@gmail.com" },
+  "author": { "name": "ARCKHÉ", "email": "linnoff88-dev@gmail.com" },
   "types": "./types/index.d.ts",
   "userConfig": {
     "extras": {

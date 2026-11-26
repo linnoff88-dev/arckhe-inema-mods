@@ -22,5 +22,5 @@ done
 rm -f /tmp/mods-doctor.$$
 echo
 echo "Se um mod quebrou depois de atualizar o Claude Code: desligue com"
-echo "  claude plugin disable <nome>@inema-mods"
-echo "e veja se há versêo nova do kit (git pull + claude plugin update <nome>@inema-mods)."
+echo "  claude plugin disable <nome>@ARCKHÉ-mods"
+echo "e veja se há versêo nova do kit (git pull + claude plugin update <nome>@ARCKHÉ-mods)."

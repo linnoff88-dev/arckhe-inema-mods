@@ -128,7 +128,7 @@ describe('mascarar: casos gerais', () => {
   // Excesso conhecido (documentado no README): preferimos esconder demais a de menos.
   test('excesso aceito: nome com KEY/TOKEN/PASS seguido de = é sempre mascarado', () => {
     expect(mascarar('type Token = string')).toBe('type Token = [oculto]')
-    expect(mascarar('git@github.com:inematds/x.git')).toBe('[e-mail]:inematds/x.git')
+    expect(mascarar('git@github.com:linnoff88-dev/x.git')).toBe('[e-mail]:linnoff88-dev/x.git')
   })
 
   test('regra que lança esconde tudo em vez de deixar passar', () => {

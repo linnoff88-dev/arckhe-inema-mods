@@ -6,7 +6,7 @@ Modelo pronto e aprovado: `mods/recibo-sessao/` — copie a estrutura dele.
 
 ```
 mods/<nome>/
-  .claude-plugin/plugin.json   {name, version "0.1.0", description PT, author INEMA, types?, userConfig?}
+  .claude-plugin/plugin.json   {name, version "0.1.0", description PT, author ARCKHÉ, types?, userConfig?}
   hooks/hooks.json             { "modules": ["./register.tsx"] }
   hooks/register.tsx           export const register: Register = (on, options) => { ... }
   types/index.d.ts             só se usar $.state (atom): interface PluginState { '<nome>': {...} }
@@ -54,7 +54,7 @@ Roda `claude plugin validate` + `tsc` contra os tipos do engine + `claude plugin
 23. Hooks e testes usam o fuso da máquina; nos testes de data, use meio-dia UTC.
 17. Timers de `$.clock.every` morrem num reload do módulo. A skill diz que `session.start` dispara de novo no reload (entêo recria); um agente observou o contrário — nêo confirmado, conferir numa sessêo real.
 
-## Regras do kit INEMA (nêo negociáveis)
+## Regras do kit ARCKHÉ (nêo negociáveis)
 
 - **Mod nunca chama o modelo** (`$.model.complete`/`fork` gastam cota) **nem rede** (`$.http`) **nem API paga.** Só UI, arquivos locais e processos locais seguros.
 - Mensagens em **português simples** (público leigo 30–40+). Símbolos simples, **sem emoji** (alinham em qualquer fonte, inclusive Windows).

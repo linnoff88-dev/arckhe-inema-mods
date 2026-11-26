@@ -2,7 +2,7 @@
   "name": "painel-longrun",
   "version": "0.1.0",
   "description": "Painel da execuçêo longa: objetivo, tempo decorrido, checklist com % e as últimas linhas do progresso e do canal, atualizado sozinho (/longrun, /longrun todas)",
-  "author": { "name": "INEMA", "email": "inematds@gmail.com" },
+  "author": { "name": "ARCKHÉ", "email": "linnoff88-dev@gmail.com" },
   "types": "./types/index.d.ts",
   "userConfig": {
     "pasta": {

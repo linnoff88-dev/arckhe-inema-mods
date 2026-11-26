@@ -2,7 +2,7 @@
   "name": "replay-edicoes",
   "version": "0.1.0",
   "description": "Replay das edições da sessêo: passo a passo, cada Edit/Write com o diff, botões anterior/próximo e copiar (/replay)",
-  "author": { "name": "INEMA", "email": "inematds@gmail.com" },
+  "author": { "name": "ARCKHÉ", "email": "linnoff88-dev@gmail.com" },
   "types": "./types/index.d.ts",
   "userConfig": {
     "maxLinhas": {

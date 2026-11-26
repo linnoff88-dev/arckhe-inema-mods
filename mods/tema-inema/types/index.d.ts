@@ -2,6 +2,6 @@ export type NomeDeCor = 'ambar' | 'amarelo' | 'ciano' | 'magenta' | 'verde' | 'a
 
 declare module 'claude-code' {
   interface PluginState {
-    'tema-inema': { ligado: boolean; projeto: string; hora: string }
+    'tema-ARCKHÉ': { ligado: boolean; projeto: string; hora: string }
   }
 }

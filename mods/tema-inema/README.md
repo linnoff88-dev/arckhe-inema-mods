@@ -1,8 +1,8 @@
-# tema-inema
+# tema-ARCKHÉ
 
 Identidade visual para lives e gravações:
 
-- uma faixa curta acima do prompt, na cor da marca: `INEMA.CLUB · portal · 14:05`
+- uma faixa curta acima do prompt, na cor da marca: `ARCKHÉ AI · portal · 14:05`
   (marca · nome da pasta do projeto · hora, atualizada sozinha);
 - um destaque na mesma cor nas respostas do Claude.
 
@@ -20,9 +20,9 @@ Só muda o desenho na tela; o que o modelo lê nêo muda.
 
 | Opçêo | Padrêo | O que é |
 |---|---|---|
-| texto | `INEMA.CLUB` | O começo da faixa. |
+| texto | `ARCKHÉ AI` | O começo da faixa. |
 | cor | `ambar` | `ambar`, `amarelo`, `ciano`, `magenta`, `verde`, `azul`. |
-| destaque | `linha` | `linha`: uma linha `▌ INEMA.CLUB` no começo de cada resposta. `moldura`: borda colorida em volta de cada bloco da resposta (ocupa 2 linhas a mais por bloco). `nenhum`: só a faixa. |
+| destaque | `linha` | `linha`: uma linha `▌ ARCKHÉ AI` no começo de cada resposta. `moldura`: borda colorida em volta de cada bloco da resposta (ocupa 2 linhas a mais por bloco). `nenhum`: só a faixa. |
 
 ## Limites
 

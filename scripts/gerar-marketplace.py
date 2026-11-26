@@ -11,7 +11,7 @@ CATEGORIAS = {
     'painel-longrun': 'produtividade', 'recibo-sessao': 'produtividade', 'marcador-sessao': 'produtividade',
     'proximos-passos': 'produtividade', 'registrar-falha': 'produtividade', 'replay-edicoes': 'produtividade',
     'tradutor-acoes': 'aprendizado', 'mapa-calor': 'aprendizado',
-    'tema-inema': 'visual', 'bichinho': 'visual',
+    'tema-ARCKHÉ': 'visual', 'bichinho': 'visual',
 }
 
 plugins = []
@@ -22,16 +22,16 @@ for manifesto in sorted(RAIZ.glob('mods/*/.claude-plugin/plugin.json')):
         'name': nome,
         'description': dados.get('description', ''),
         'version': dados.get('version', '0.1.0'),
-        'author': {'name': 'INEMA'},
+        'author': {'name': 'ARCKHÉ'},
         'category': CATEGORIAS.get(nome, 'outros'),
         'source': f'./mods/{manifesto.parent.parent.name}',
     })
 
 saida = {
     '$schema': 'https://anthropic.com/claude-code/marketplace.schema.json',
-    'name': 'inema-mods',
-    'description': 'Kit INEMA de mods do Claude Code: proteções, contexto e produtividade, em português',
-    'owner': {'name': 'INEMA', 'email': 'inematds@gmail.com'},
+    'name': 'ARCKHÉ-mods',
+    'description': 'Kit ARCKHÉ de mods do Claude Code: proteções, contexto e produtividade, em português',
+    'owner': {'name': 'ARCKHÉ', 'email': 'linnoff88-dev@gmail.com'},
     'plugins': plugins,
 }
 destino = RAIZ / '.claude-plugin' / 'marketplace.json'

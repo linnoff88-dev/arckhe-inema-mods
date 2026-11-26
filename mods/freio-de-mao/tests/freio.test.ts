@@ -13,7 +13,7 @@ const processos = (mundo: Mundo, opcoes: { gio?: boolean; vazio?: boolean; backu
     const a = argv.join(' ')
     if (a === 'sh -c command -v gio') return { exitCode: opcoes.gio ? 0 : 1, stdout: opcoes.gio ? '/usr/bin/gio\n' : '' }
     if (argv[0] === 'sh' && argv[2]?.includes('cp -a')) {
-      return opcoes.backupFalha ? { exitCode: 1, stdout: '', stderr: 'cp: sem espaço' } : { exitCode: 0, stdout: '/home/u/.cache/inema-freio/X\n' }
+      return opcoes.backupFalha ? { exitCode: 1, stdout: '', stderr: 'cp: sem espaço' } : { exitCode: 0, stdout: '/home/u/.cache/ARCKHÉ-freio/X\n' }
     }
     if (argv[0] === 'sh' && argv[2]?.startsWith('set --')) {
       if (opcoes.vazio) return { exitCode: 0, stdout: 'N 0\n' }
@@ -173,7 +173,7 @@ describe('freio-de-mao', () => {
     const cp = mundo.rodados.find(a => a[0] === 'sh' && a[2]?.includes('cp -a'))
     expect(cp?.[2]).toContain(`'src/a.ts' 'src/b.ts'`)
     expect(cp?.[2]).not.toContain('novo.txt') // checkout nêo mexe em nêo rastreado
-    expect(mundo.toasts[0]).toBe('Backup feito em /home/u/.cache/inema-freio/X')
+    expect(mundo.toasts[0]).toBe('Backup feito em /home/u/.cache/ARCKHÉ-freio/X')
     expect(rodou).toBe(1)
   })
 
@@ -221,12 +221,12 @@ describe('freio-de-mao', () => {
 
   test(
     'contas_git: e-mail diferente do dono do remoto pergunta; sem tela nega',
-    { options: { contas_git: ['inematds=inematds@gmail.com'] } },
+    { options: { contas_git: ['linnoff88-dev=linnoff88-dev@gmail.com'] } },
     async ($, on) => {
       const mundo = mundoDe(on)
       mundo.saidaProcesso = argv => {
         const a = argv.join(' ')
-        if (a === 'git remote get-url origin') return { exitCode: 0, stdout: 'git@github.com:inematds/portal.git\n' }
+        if (a === 'git remote get-url origin') return { exitCode: 0, stdout: 'git@github.com:linnoff88-dev/portal.git\n' }
         if (a === 'git config user.email') return { exitCode: 0, stdout: 'outro@x.com\n' }
         return { exitCode: 1, stdout: '' }
       }
@@ -235,17 +235,17 @@ describe('freio-de-mao', () => {
       await $.session.start(SESSAO)
       const r = await $.tool.call(bash('git add . && git commit -m "x"'))
       expect(rodou).toBe(0)
-      expect(mundo.perguntas[0]).toContain('esperado inematds@gmail.com')
-      expect(r.deny).toContain('git config user.email inematds@gmail.com')
+      expect(mundo.perguntas[0]).toContain('esperado linnoff88-dev@gmail.com')
+      expect(r.deny).toContain('git config user.email linnoff88-dev@gmail.com')
     },
   )
 
-  test('contas_git: e-mail certo nêo pergunta', { options: { contas_git: ['inematds=inematds@gmail.com'] } }, async ($, on) => {
+  test('contas_git: e-mail certo nêo pergunta', { options: { contas_git: ['linnoff88-dev=linnoff88-dev@gmail.com'] } }, async ($, on) => {
     const mundo = mundoDe(on)
     mundo.saidaProcesso = argv => {
       const a = argv.join(' ')
-      if (a === 'git remote get-url origin') return { exitCode: 0, stdout: 'https://github.com/inematds/portal.git\n' }
-      if (a === 'git config user.email') return { exitCode: 0, stdout: 'InemaTDS@gmail.com\n' }
+      if (a === 'git remote get-url origin') return { exitCode: 0, stdout: 'https://github.com/linnoff88-dev/portal.git\n' }
+      if (a === 'git config user.email') return { exitCode: 0, stdout: 'linnoff88-dev@gmail.com\n' }
       return { exitCode: 1, stdout: '' }
     }
     on('tool.call', () => ({ result: 'ok', text: 'ok' }))

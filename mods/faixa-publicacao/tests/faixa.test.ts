@@ -8,7 +8,7 @@ const bash = (command: string) => ({ tool: 'Bash' as const, command })
 const gitFalso = (argv: readonly string[]) => {
   const a = argv.join(' ')
   if (a === 'git rev-parse --abbrev-ref --symbolic-full-name @{u}') return { exitCode: 0, stdout: 'origin/main\n' }
-  if (a === 'git remote get-url origin') return { exitCode: 0, stdout: 'git@github.com:inematds/portal.git\n' }
+  if (a === 'git remote get-url origin') return { exitCode: 0, stdout: 'git@github.com:linnoff88-dev/portal.git\n' }
   if (a === 'git remote get-url outro') return { exitCode: 0, stdout: 'https://github.com/fulano/x.git\n' }
   if (a === 'git rev-parse --abbrev-ref HEAD') return { exitCode: 0, stdout: 'dev\n' }
   return { exitCode: 1, stdout: '' }
@@ -22,7 +22,7 @@ describe('faixa-publicacao', () => {
     await $.session.start(SESSAO)
     await $.tool.call(bash('git push'))
     expect(mundo.toasts).toEqual([
-      'Push feito em origin/main (github.com/inematds/portal). O deploy é automático (Vercel/Pages) — nêo precisa fazer mais nada.',
+      'Push feito em origin/main (github.com/linnoff88-dev/portal). O deploy é automático (Vercel/Pages) — nêo precisa fazer mais nada.',
     ])
   })
 
@@ -63,10 +63,10 @@ describe('faixa-publicacao', () => {
     await $.session.start(SESSAO)
     await $.tool.call(bash('git push origin main'))
     expect(mundo.toasts.length).toBe(2)
-    expect(mundo.toasts[1]).toContain('ATENÇêO: github.com/inematds/portal nêo está em "remotos permitidos"')
+    expect(mundo.toasts[1]).toContain('ATENÇêO: github.com/linnoff88-dev/portal nêo está em "remotos permitidos"')
   })
 
-  test('remoto na lista: sem alerta', { options: { remotos_permitidos: ['inematds/'] } }, async ($, on) => {
+  test('remoto na lista: sem alerta', { options: { remotos_permitidos: ['linnoff88-dev/'] } }, async ($, on) => {
     const mundo = mundoDe(on)
     mundo.saidaProcesso = gitFalso
     on('tool.call', () => ({ result: 'ok', text: 'ok' }))
@@ -84,6 +84,6 @@ describe('faixa-publicacao', () => {
     expect(urlCurta('git@github.com:a/b.git')).toBe('github.com/a/b')
     expect(permitido([], 'x', 'y')).toBe(true)
     expect(permitido(['origin'], 'origin', 'git@github.com:a/b.git')).toBe(true)
-    expect(permitido(['NeiMaldaner/portal'], 'origin', 'git@github.com:inematds/b.git')).toBe(false)
+    expect(permitido(['NeiMaldaner/portal'], 'origin', 'git@github.com:linnoff88-dev/b.git')).toBe(false)
   })
 })

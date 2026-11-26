@@ -2,7 +2,7 @@
   "name": "recibo-sessao",
   "version": "0.1.0",
   "description": "Recibo da sessêo: lista o que o Claude criou ou alterou, com botêo para abrir a pasta (/recibo, /recibo ultimo, /recibo limpar)",
-  "author": { "name": "INEMA", "email": "inematds@gmail.com" },
+  "author": { "name": "ARCKHÉ", "email": "linnoff88-dev@gmail.com" },
   "types": "./types/index.d.ts",
   "userConfig": {
     "abridor": {

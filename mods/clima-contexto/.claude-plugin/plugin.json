@@ -2,7 +2,7 @@
   "name": "clima-contexto",
   "version": "0.1.0",
   "description": "Clima do contexto: faixa acima do prompt com o quanto do contexto já foi usado (limpo, nublado, chuva, tempestade), limites 5h/semana, custo equivalente e botões de compactar e handoff (/contexto, /handoff-agora)",
-  "author": { "name": "INEMA", "email": "inematds@gmail.com" },
+  "author": { "name": "ARCKHÉ", "email": "linnoff88-dev@gmail.com" },
   "types": "./types/index.d.ts",
   "userConfig": {
     "limiares": {

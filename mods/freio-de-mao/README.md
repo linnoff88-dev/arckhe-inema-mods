@@ -23,7 +23,7 @@ O que fazer?
   `~/.local/share/Trash/files/<nome>.<data>` e grava o `.trashinfo` (aparece na lixeira
   do gerenciador de arquivos). O resto do comando (`&&`, `;`) fica igual.
 - **Fazer backup e prosseguir** — copia antes com `cp -a --parents` para
-  `~/.cache/inema-freio/<data>/` e mostra o caminho. **Se o backup falhar, o comando
+  `~/.cache/ARCKHÉ-freio/<data>/` e mostra o caminho. **Se o backup falhar, o comando
   nêo roda.** Para `git reset/checkout/restore` copia os arquivos com mudanças; para
   `git clean`, os arquivos que ele apagaria.
 - **Cancelar** — o comando nêo roda e o modelo recebe o que teria sido apagado.
@@ -53,7 +53,7 @@ mede** (rodaria código antes da sua resposta) e pergunta mesmo assim. `rm -rf /
 
 ## Conta do git (opcional)
 
-Com `contas_git` preenchido (`inematds=inematds@gmail.com`, `NeiMaldaner=nei...@gmail.com`),
+Com `contas_git` preenchido (`linnoff88-dev=linnoff88-dev@gmail.com`, `NeiMaldaner=nei...@gmail.com`),
 em `git commit`/`git push` confere `git config user.email` contra o dono do remoto no
 GitHub (`git remote get-url`). Se nêo bater, pergunta (Prosseguir / Cancelar) e, ao
 cancelar, diz ao modelo como corrigir (no repositório, sem `--global`). Dono fora da

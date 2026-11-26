@@ -1,6 +1,6 @@
-# CLAUDE.md — inema-mods
+# CLAUDE.md — ARCKHÉ-mods
 
-Kit INEMA de mods do Claude Code (plugins de function hooks). Repo: `inematds/inema-mods`. Autor dos commits: `inematds <inematds@gmail.com>`.
+Kit ARCKHÉ de mods do Claude Code (plugins de function hooks). Repo: `linnoff88-dev/ARCKHÉ-mods`. Autor dos commits: `linnoff88-dev <linnoff88-dev@gmail.com>`.
 
 - Cada mod em `mods/<nome>/` (manifesto, `hooks/register.tsx`, `types/`, `tests/`, README PT). Regras e pegadinhas: [docs/COMO-FAZER-UM-MOD.md](docs/COMO-FAZER-UM-MOD.md).
 - Antes de commitar um mod: `TSC=~/projetos/polyskill/node_modules/.bin/tsc scripts/checar-mod.sh mods/<nome>` com validate/tsc/test `ok`. Depois `python3 scripts/gerar-marketplace.py`.

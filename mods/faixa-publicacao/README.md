@@ -3,7 +3,7 @@
 Depois de um `git push` que **deu certo**, o mod mostra um aviso rápido:
 
 ```
-Push feito em origin/main (github.com/inematds/portal). O deploy é automático
+Push feito em origin/main (github.com/linnoff88-dev/portal). O deploy é automático
 (Vercel/Pages) — nêo precisa fazer mais nada.
 ```
 
@@ -32,7 +32,7 @@ Confira se o push era para esse destino.
 
 | Opçêo | Padrêo | O que faz |
 |---|---|---|
-| `remotos_permitidos` | vazio | Nomes de remoto ou trechos de URL (`origin`, `inematds/`, `NeiMaldaner/portal`). Vazio = nêo confere. |
+| `remotos_permitidos` | vazio | Nomes de remoto ou trechos de URL (`origin`, `linnoff88-dev/`, `NeiMaldaner/portal`). Vazio = nêo confere. |
 
 ## Ligar e desligar
 
@@ -44,5 +44,5 @@ Confira se o push era para esse destino.
   um script (`./publica.sh`), nêo aparece.
 - O aviso é depois do push: a lista de remotos **nêo impede** nada, só alerta. Para barrar
   antes, use o freio-de-mao com `contas_git`.
-- "Deploy automático" é a regra do INEMA; o mod nêo confere se o Vercel/Pages publicou.
+- "Deploy automático" é a regra do ARCKHÉ; o mod nêo confere se o Vercel/Pages publicou.
 - Testado em Claude Code 2.1.289.
