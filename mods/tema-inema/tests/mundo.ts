@@ -1,6 +1,6 @@
 // Mundo em memória por baixo do mod: arquivos, comandos, painéis, toasts, processos.
-// Cópia deste arquivo vai em cada mod (um mod não importa nada de fora da própria pasta).
-// Diferenças em relação ao do recibo-sessao:
+// Cópia deste arquivo vai em cada mod (um mod nêo importa nada de fora da própria pasta).
+// Diferenças em relaçêo ao do recibo-sessao:
 //  - `$.store` vem do `mock.store` (guarda de verdade; `guardado` semeia o que já estava lá,
 //    que é como se testa "sobrevive a reinício");
 //  - há um `ui.render` por baixo que faz o papel do engine: anota as props que chegaram

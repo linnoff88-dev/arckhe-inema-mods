@@ -1,9 +1,9 @@
-# Prompt: criar o mod "previsão do contexto" do zero
+# Prompt: criar o mod "previsêo do contexto" do zero
 
 Para aprender criando (o kit já tem um pronto: `clima-contexto`). Digite `/plugin-authoring` e cole:
 
 ```
-Crie um mod chamado previsao-contexto: uma previsão do tempo da minha janela de contexto,
+Crie um mod chamado previsao-contexto: uma previsêo do tempo da minha janela de contexto,
 numa linha acima do prompt.
 
 A linha mostra um símbolo e uma palavra conforme o quanto o contexto encheu:

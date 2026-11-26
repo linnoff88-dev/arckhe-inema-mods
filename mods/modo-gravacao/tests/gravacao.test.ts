@@ -130,7 +130,7 @@ describe('modo-gravacao', () => {
     }
   })
 
-  test('linha de ferramenta ainda rodando não ganha campo output', async ($, on) => {
+  test('linha de ferramenta ainda rodando nêo ganha campo output', async ($, on) => {
     const mundo = mundoDe(on)
     await $.session.start(SESSAO)
     await $.command.run(comando('gravar', 'on'))
@@ -166,7 +166,7 @@ describe('modo-gravacao', () => {
     const ui = await $.ui.mount({ plugin: PLUGIN, ...faixa('terminal') })
     expect(await ui.find({ type: 'Text', text: /GRAVANDO/ })).toBeDefined()
     await ui.unmount()
-    expect((await $.command.run(comando('gravar', 'off'))).text).toBe('Modo gravação desligado.')
+    expect((await $.command.run(comando('gravar', 'off'))).text).toBe('Modo gravaçêo desligado.')
     const u = await $.ui.mount({ plugin: PLUGIN, ...msgUsuario('terminal', 'nei@x.com') })
     expect(ultimo(mundo, 'UserMessage')?.text).toBe('nei@x.com')
     await u.unmount()

@@ -10,7 +10,7 @@ export type ResumoLongrun = {
   pasta: string
   nome: string
   objetivo: string
-  /** Início em ms (goal.md "Início:" ou data no nome da pasta); null se não deu para saber. */
+  /** Início em ms (goal.md "Início:" ou data no nome da pasta); null se nêo deu para saber. */
   inicio: number | null
   checklist: Checklist
   progresso: string[]

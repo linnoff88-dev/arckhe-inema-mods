@@ -1,8 +1,8 @@
-// painel-longrun — "como vai a execução longa?"
-// /longrun abre um painel com a execução mais recente em longrun/<data>-<nome>/ do projeto:
+// painel-longrun — "como vai a execuçêo longa?"
+// /longrun abre um painel com a execuçêo mais recente em longrun/<data>-<nome>/ do projeto:
 // objetivo, tempo desde o início, checklist com % e barra, últimas linhas do progresso e
 // do canal. Relê os arquivos sozinho a cada 30 s (só lê; nunca escreve na pasta longrun).
-// Cada sessão com execução ativa se registra no store do mod: /longrun todas lista as outras.
+// Cada sessêo com execuçêo ativa se registra no store do mod: /longrun todas lista as outras.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
@@ -19,7 +19,7 @@ const procurouAtom = atom({ plugin: 'painel-longrun', key: 'procurouEm' } as con
 
 const linhasDe = (t: string) => t.replace(/\r\n?/g, '\n').split('\n')
 
-/** Objetivo: 1ª linha útil de "## Resultado"; senão a 1ª linha que não é título nem metadado. */
+/** Objetivo: 1ª linha útil de "## Resultado"; senêo a 1ª linha que nêo é título nem metadado. */
 export const objetivoDe = (goal: string) => {
   const linhas = linhasDe(goal).map(l => l.trim())
   const util = (l: string) => l !== '' && !l.startsWith('#') && !l.startsWith('<') && !l.startsWith('- **') && !l.startsWith('<!--')
@@ -36,7 +36,7 @@ export const objetivoDe = (goal: string) => {
   return titulo ? titulo.replace(/^#+\s*/, '') : '(goal.md sem objetivo escrito)'
 }
 
-/** Início: "**Início:** AAAA-MM-DD HH:MM" no goal.md; senão a data do nome da pasta. Hora local. */
+/** Início: "**Início:** AAAA-MM-DD HH:MM" no goal.md; senêo a data do nome da pasta. Hora local. */
 export const inicioDe = (goal: string, nomePasta: string): number | null => {
   const m = /In[ií]cio:?\**:?\s*(\d{4})-(\d{2})-(\d{2})(?:[ T]+(\d{1,2}):(\d{2}))?/i.exec(goal)
   const d = m ?? /^(\d{4})-(\d{2})-(\d{2})/.exec(nomePasta)
@@ -55,7 +55,7 @@ export const caixasDe = (texto: string): ItemPlano[] =>
     return m ? [{ texto: (m[2] ?? '').trim(), feito: (m[1] ?? ' ') !== ' ' }] : []
   })
 
-/** Checklist: caixas do plan.md; senão caixas do goal.md; senão passos numerados do plan.md (sem %). */
+/** Checklist: caixas do plan.md; senêo caixas do goal.md; senêo passos numerados do plan.md (sem %). */
 export const checklistDe = (plan: string, goal: string): Checklist => {
   const p = caixasDe(plan)
   if (p.length > 0) return { fonte: 'plan', itens: p }
@@ -116,7 +116,7 @@ async function lerTexto($: EngineInterface, caminho: string) {
   return $.fs.read(caminho).catch(() => '')
 }
 
-/** A pasta da execução: a fixada nas opções, ou a mais recente (pelo nome) em <cwd>/longrun/. */
+/** A pasta da execuçêo: a fixada nas opções, ou a mais recente (pelo nome) em <cwd>/longrun/. */
 async function acharPasta($: EngineInterface, cwd: string, fixa: string): Promise<string | null> {
   const base = fixa !== '' ? fixa : cwd
   if (fixa !== '' && (await $.fs.exists(juntar(fixa, 'goal.md')).catch(() => false))) return fixa
@@ -150,7 +150,7 @@ async function lerResumo($: EngineInterface, pasta: string): Promise<ResumoLongr
   }
 }
 
-/** Relê tudo, grava no $.state e registra esta sessão no store. Chamado pelo relógio e pelos comandos. */
+/** Relê tudo, grava no $.state e registra esta sessêo no store. Chamado pelo relógio e pelos comandos. */
 async function atualizar($: EngineInterface, fixa: string) {
   const cwd = (await read($, cwdAtom)) || (await $.session.cwd())
   const pasta = await acharPasta($, cwd, fixa)
@@ -186,7 +186,7 @@ async function registros($: EngineInterface): Promise<RegistroSessao[]> {
 }
 
 export const textoDoResumo = (r: ResumoLongrun | null, comoCriar: string, procurouEm: string) => {
-  if (r === null) return `Nenhuma execução longa em ${procurouEm || 'longrun/'}.\nPara começar: ${comoCriar}`
+  if (r === null) return `Nenhuma execuçêo longa em ${procurouEm || 'longrun/'}.\nPara começar: ${comoCriar}`
   const c = contagem(r.checklist)
   const tempo = r.inicio === null ? 'início desconhecido' : `há ${duracao(r.lidoEm - r.inicio)}`
   const plano = c.pct === null ? `${r.checklist.itens.length} passo(s) no plano` : `${c.feitos}/${c.total} (${c.pct}%)`
@@ -203,7 +203,7 @@ export const register: Register = (on, options) => {
     await update($, cwdAtom, () => e.cwd)
     await $.command.register({
       name: 'longrun',
-      description: 'Painel da execução longa (args: todas | atualizar)',
+      description: 'Painel da execuçêo longa (args: todas | atualizar)',
     })
     await atualizar($, fixa).catch(() => null)
     $.clock.every(intervalo, () => {
@@ -224,16 +224,16 @@ export const register: Register = (on, options) => {
       const agora = await $.clock.now()
       const eu = await $.session.id().catch(() => '')
       const lista = await registros($)
-      if (lista.length === 0) return { text: 'Nenhuma sessão com execução longa registrada.' }
+      if (lista.length === 0) return { text: 'Nenhuma sessêo com execuçêo longa registrada.' }
       const linhas = lista.map(r => {
         const sinal = agora - r.visto <= Math.max(2 * intervalo, 120_000) ? 'ativa' : `sem sinal há ${duracao(agora - r.visto)}`
         const pct = r.total ? `${r.feitos}/${r.total}` : '-'
         return `- ${r.sessionId === eu ? '(esta) ' : ''}${nomeDe(r.pasta)} · ${pct} · ${sinal}\n  ${r.cwd}`
       })
-      return { text: [`${lista.length} sessão(ões) com execução longa:`, ...linhas].join('\n') }
+      return { text: [`${lista.length} sessêo(ões) com execuçêo longa:`, ...linhas].join('\n') }
     }
     const r = await atualizar($, fixa)
-    await $.ui.open({ id: PAINEL, title: 'Execução longa' })
+    await $.ui.open({ id: PAINEL, title: 'Execuçêo longa' })
     return { text: textoDoResumo(r, comoCriar, await read($, procurouAtom)) }
   })
 
@@ -244,13 +244,13 @@ export const register: Register = (on, options) => {
     const largura = Math.max(10, (e.props.bodyColumns ?? 60) - 2)
     const agoraNao = async () => {
       const novo = await atualizar($, fixa)
-      $.ui.toast(novo ? 'Painel relido.' : 'Nenhuma execução longa encontrada.')
+      $.ui.toast(novo ? 'Painel relido.' : 'Nenhuma execuçêo longa encontrada.')
     }
 
     if (r === null) {
       return (
         <Box flexDirection="column">
-          <Text>{`Nenhuma execução longa em ${procurou || 'longrun/'}.`}</Text>
+          <Text>{`Nenhuma execuçêo longa em ${procurou || 'longrun/'}.`}</Text>
           <Text dimColor>{`Para começar: ${comoCriar}`}</Text>
           <Button key="atualizar" hotkey="a" label="procurar de novo" onPress={agoraNao} />
         </Box>
@@ -279,7 +279,7 @@ export const register: Register = (on, options) => {
           </Box>
         )}
         {r.checklist.fonte === 'nenhuma' ? (
-          <Text dimColor>Sem checklist: o plan.md não tem itens "- [ ]" nem passos numerados.</Text>
+          <Text dimColor>Sem checklist: o plan.md nêo tem itens "- [ ]" nem passos numerados.</Text>
         ) : (
           <Text dimColor>{`Checklist (${fonte}):`}</Text>
         )}

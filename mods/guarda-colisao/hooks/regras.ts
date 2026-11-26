@@ -1,8 +1,8 @@
-// Lógica pura da guarda de colisão (sem $), testada direto.
+// Lógica pura da guarda de colisêo (sem $), testada direto.
 
 export const FOLGA_MS = 1_000
 
-/** Converte um padrão com * em regex: ** = qualquer coisa, * = qualquer coisa sem "/". */
+/** Converte um padrêo com * em regex: ** = qualquer coisa, * = qualquer coisa sem "/". */
 const globParaRegex = (padrao: string) => {
   const escapado = padrao.replace(/[.+^${}()|[\]\\?]/g, '\\$&')
   const corpo = escapado.replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*')
@@ -10,9 +10,9 @@ const globParaRegex = (padrao: string) => {
 }
 
 /**
- * O caminho casa algum padrão de `ignorar`?
+ * O caminho casa algum padrêo de `ignorar`?
  * - com `*`: glob no fim do caminho (`*.lock` casa `a/b/yarn.lock`);
- * - sem `*`: trecho do caminho ancorado em "/" (`dist/` casa `/x/dist/a.js`, não `/x/redist/a.js`).
+ * - sem `*`: trecho do caminho ancorado em "/" (`dist/` casa `/x/dist/a.js`, nêo `/x/redist/a.js`).
  */
 export const ignorado = (caminho: string, padroes: readonly string[]) => {
   const c = '/' + caminho.replace(/\\/g, '/').replace(/^\/+/, '')
@@ -24,7 +24,7 @@ export const ignorado = (caminho: string, padroes: readonly string[]) => {
   })
 }
 
-/** Mudou fora desta sessão? `base` = mtime do meu último toque, ou o início da sessão. */
+/** Mudou fora desta sessêo? `base` = mtime do meu último toque, ou o início da sessêo. */
 export const mudouFora = (mtimeMs: number, base: number) => mtimeMs > base + FOLGA_MS
 
 export const haQuanto = (agora: number, mtimeMs: number) => {
@@ -35,6 +35,6 @@ export const haQuanto = (agora: number, mtimeMs: number) => {
 }
 
 export const instrucaoAoModelo = (caminho: string, quando: string) =>
-  `guarda-colisao: ${caminho} foi mudado fora desta sessão (${quando}) — por outra sessão, por um editor ou por outro programa. ` +
-  'Não edite em cima da versão antiga: releia o arquivo com Read e refaça a alteração sobre o conteúdo atual. ' +
-  'Se não tiver certeza de que pode mexer nele, pergunte ao usuário.'
+  `guarda-colisao: ${caminho} foi mudado fora desta sessêo (${quando}) — por outra sessêo, por um editor ou por outro programa. ` +
+  'Nêo edite em cima da versêo antiga: releia o arquivo com Read e refaça a alteraçêo sobre o conteúdo atual. ' +
+  'Se nêo tiver certeza de que pode mexer nele, pergunte ao usuário.'

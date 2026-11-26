@@ -1,7 +1,7 @@
-// replay-edicoes — "o que o Claude mudou, uma edição de cada vez?"
+// replay-edicoes — "o que o Claude mudou, uma ediçêo de cada vez?"
 // /replay lê a conversa ($.session.messages), separa cada Edit/Write/MultiEdit/NotebookEdit
 // que deu certo e abre um painel para andar passo a passo: [< anterior] [próximo >]
-// (teclas h e l com o painel em foco) e [copiar diff]. Só lê a conversa; não abre arquivos.
+// (teclas h e l com o painel em foco) e [copiar diff]. Só lê a conversa; nêo abre arquivos.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, SessionMessage } from 'claude-code'
 
@@ -23,7 +23,7 @@ const linhasDe = (texto: string) => (texto === '' ? [] : texto.replace(/\r\n?/g,
 
 type Bloco = { menos: string[]; mais: string[] }
 
-/** Um bloco vira um hunk `@@ -1,a +1,b @@`. Os números são de posição relativa: o Edit não diz a linha real. */
+/** Um bloco vira um hunk `@@ -1,a +1,b @@`. Os números sêo de posiçêo relativa: o Edit nêo diz a linha real. */
 const hunk = (b: Bloco) => {
   const ini = (n: number) => (n === 0 ? '0,0' : `1,${n}`)
   return [`@@ -${ini(b.menos.length)} +${ini(b.mais.length)} @@`, ...b.menos.map(l => `-${l}`), ...b.mais.map(l => `+${l}`)].join('\n')
@@ -65,7 +65,7 @@ export const montarDiff = (blocos: readonly Bloco[], max: number) => {
 
 const texto = (v: unknown) => (typeof v === 'string' ? v : '')
 
-/** Os blocos (saiu/entrou) de uma chamada de ferramenta de edição, ou null se não for edição. */
+/** Os blocos (saiu/entrou) de uma chamada de ferramenta de ediçêo, ou null se nêo for ediçêo. */
 export const blocosDe = (tool: string, input: Record<string, unknown>): { caminho: string; blocos: Bloco[] } | null => {
   if (tool === 'Edit') {
     return { caminho: texto(input.file_path), blocos: [{ menos: linhasDe(texto(input.old_string)), mais: linhasDe(texto(input.new_string)) }] }
@@ -111,7 +111,7 @@ async function carregar($: EngineInterface, max: number) {
   return passos
 }
 
-const rotulo = (p: Passo) => (p.ferramenta === 'Write' ? 'arquivo novo (ou reescrito)' : p.ferramenta === 'NotebookEdit' ? 'notebook' : 'edição')
+const rotulo = (p: Passo) => (p.ferramenta === 'Write' ? 'arquivo novo (ou reescrito)' : p.ferramenta === 'NotebookEdit' ? 'notebook' : 'ediçêo')
 
 export const register: Register = (on, options) => {
   const n = Number(options.maxLinhas)
@@ -120,14 +120,14 @@ export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'replay',
-      description: 'Replay das edições da sessão, passo a passo (args: primeiro | ultimo | número)',
+      description: 'Replay das edições da sessêo, passo a passo (args: primeiro | ultimo | número)',
     })
     return next(e)
   })
 
   on('command.run', { command: 'replay' }, async ($, e) => {
     const passos = await carregar($, max)
-    if (passos.length === 0) return { text: 'Nenhuma edição de arquivo nesta conversa ainda.' }
+    if (passos.length === 0) return { text: 'Nenhuma ediçêo de arquivo nesta conversa ainda.' }
     const arg = e.args.trim().toLowerCase()
     const num = Number(arg)
     if (arg === 'primeiro' || arg === '') await update($, indiceAtom, () => 0)
@@ -135,7 +135,7 @@ export const register: Register = (on, options) => {
     if (arg !== '' && Number.isInteger(num) && num >= 1) await update($, indiceAtom, () => Math.min(num, passos.length) - 1)
     await $.ui.open({ id: PAINEL, title: 'Replay de edições', focus: true })
     const i = await read($, indiceAtom)
-    return { text: `Replay: ${passos.length} edição(ões). Mostrando o passo ${i + 1}. Teclas no painel: h anterior, l próximo, c copiar.` }
+    return { text: `Replay: ${passos.length} ediçêo(ões). Mostrando o passo ${i + 1}. Teclas no painel: h anterior, l próximo, c copiar.` }
   })
 
   on('ui.render', { component: 'Pane', requestId: PAINEL }, async ($, e) => {
@@ -148,14 +148,14 @@ export const register: Register = (on, options) => {
     }
     const atualizar = async () => {
       const novos = await carregar($, max)
-      $.ui.toast(`Replay atualizado: ${novos.length} edição(ões).`)
+      $.ui.toast(`Replay atualizado: ${novos.length} ediçêo(ões).`)
     }
 
     const p = passos[i]
     if (p === undefined) {
       return (
         <Box flexDirection="column">
-          <Text dimColor>Nenhuma edição de arquivo nesta conversa ainda.</Text>
+          <Text dimColor>Nenhuma ediçêo de arquivo nesta conversa ainda.</Text>
           <Button key="atualizar" hotkey="u" label="atualizar" onPress={atualizar} />
         </Box>
       )
@@ -163,7 +163,7 @@ export const register: Register = (on, options) => {
 
     const copiar = async (surface: Parameters<EngineInterface['ui']['copy']>[0]['surface']) => {
       const r = await $.ui.copy({ text: p.completo, surface }).catch(() => undefined)
-      $.ui.toast(r?.isCopied === true ? 'Diff copiado.' : 'Não consegui copiar o diff.')
+      $.ui.toast(r?.isCopied === true ? 'Diff copiado.' : 'Nêo consegui copiar o diff.')
     }
 
     return (
@@ -177,10 +177,10 @@ export const register: Register = (on, options) => {
         <Code key="diff" source={p.diff} format="diff" {...(p.caminho ? { path: p.caminho } : {})} wrap="truncate-end" />
         {p.ocultas > 0 && (
           <Box key="aviso">
-            <Text color="yellow">{`… mais ${p.ocultas} linha(s) não cabem aqui. O botão copiar leva o diff inteiro.`}</Text>
+            <Text color="yellow">{`… mais ${p.ocultas} linha(s) nêo cabem aqui. O botêo copiar leva o diff inteiro.`}</Text>
           </Box>
         )}
-        <Text dimColor>Números de linha são relativos ao trecho, não ao arquivo.</Text>
+        <Text dimColor>Números de linha sêo relativos ao trecho, nêo ao arquivo.</Text>
         <Box key="botoes">
           <Button key="anterior" hotkey="h" label="< anterior" onPress={ir(-1)} />
           <Text> </Text>

@@ -1,7 +1,7 @@
 // tema-inema — identidade visual para lives e gravações: uma faixa curta acima do prompt
 // "INEMA.CLUB · <projeto> · <hora>" na cor da marca e, opcionalmente, um destaque na
 // mesma cor nas respostas do Claude (uma linha de marca no começo de cada resposta, ou
-// uma moldura). Só muda o desenho na tela; o que o modelo lê não muda. /tema on|off.
+// uma moldura). Só muda o desenho na tela; o que o modelo lê nêo muda. /tema on|off.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 

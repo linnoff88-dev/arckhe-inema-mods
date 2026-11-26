@@ -3,7 +3,7 @@ export type Passo = {
   caminho: string
   /** Diff unificado já cortado para caber no painel. */
   diff: string
-  /** Diff inteiro (até um teto), o que o botão copiar leva. */
+  /** Diff inteiro (até um teto), o que o botêo copiar leva. */
   completo: string
   /** Linhas que ficaram fora do painel. */
   ocultas: number

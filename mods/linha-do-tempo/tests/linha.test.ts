@@ -64,7 +64,7 @@ describe('linha-do-tempo', () => {
     expect(mundo.comandos).toEqual(['timeline'])
   })
 
-  test('turno a turno: modelo, esforço, ferramentas por tipo, tokens e duração', async ($, on) => {
+  test('turno a turno: modelo, esforço, ferramentas por tipo, tokens e duraçêo', async ($, on) => {
     mundoDe(on)
     respostas(on, [usar('Bash', 'Bash', 'Read'), usar('Edit', 'mcp__x__y'), [], usar('Agent')])
     await $.session.start(SESSAO)
@@ -77,7 +77,7 @@ describe('linha-do-tempo', () => {
     expect(md).toContain('| 2 (interrompido) | agora delega | opus-4-1 | alto | 1 | Agent 1 |')
   })
 
-  test('passo de subagente não entra no turno principal', async ($, on) => {
+  test('passo de subagente nêo entra no turno principal', async ($, on) => {
     mundoDe(on)
     respostas(on, [usar('Bash'), usar('Write', 'Write')])
     await $.session.start(SESSAO)

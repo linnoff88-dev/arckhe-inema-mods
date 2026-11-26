@@ -1,6 +1,6 @@
 export type Limite = { kind: string; percentUsed: number }
 
-/** O que a faixa desenha do uso da sessão (copiado de $.session.usage / session.measure). */
+/** O que a faixa desenha do uso da sessêo (copiado de $.session.usage / session.measure). */
 export type Retrato = {
   percent: number
   tokens: number

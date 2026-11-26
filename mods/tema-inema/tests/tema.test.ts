@@ -4,7 +4,7 @@ import { corDe, horaDe, nomeDoProjeto, textoDaFaixa } from '../hooks/register'
 import { comando, faixa, mundoDe, SESSAO, SUPERFICIES } from './mundo'
 
 const PLUGIN = 'tema-inema'
-// 12:00 UTC. A hora mostrada depende do fuso da máquina, então os testes de tela
+// 12:00 UTC. A hora mostrada depende do fuso da máquina, entêo os testes de tela
 // comparam com horaDe(), que usa o mesmo fuso.
 const MEIO_DIA = Date.UTC(2026, 9, 5, 12, 0, 0)
 

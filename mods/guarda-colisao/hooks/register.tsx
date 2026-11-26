@@ -1,5 +1,5 @@
 // guarda-colisao — antes de Edit/Write/NotebookEdit, confere se o arquivo foi mudado
-// fora desta sessão (outra sessão do Claude, você no editor, outro programa).
+// fora desta sessêo (outra sessêo do Claude, você no editor, outro programa).
 // Se foi, pergunta: Prosseguir / Pular e avisar o modelo / Cancelar.
 // /colisao mostra quantas vezes perguntou (para medir falso positivo).
 import { atom, read, update } from 'claude-code'
@@ -44,7 +44,7 @@ async function contar($: EngineInterface, campo: 'prosseguir' | 'pular' | 'cance
   await update($, arquivos, a => [...a.filter(x => x !== caminho), caminho].slice(-20))
 }
 
-/** Devolve `{ deny }` para barrar a edição, ou undefined para deixar seguir. */
+/** Devolve `{ deny }` para barrar a ediçêo, ou undefined para deixar seguir. */
 async function decidir($: EngineInterface, caminho: string, cfg: Config): Promise<{ deny: string } | undefined> {
   if (ignorado(caminho, cfg.ignorar)) return undefined
   const st = await estatistica($, caminho)
@@ -56,8 +56,8 @@ async function decidir($: EngineInterface, caminho: string, cfg: Config): Promis
 
   const quando = haQuanto(await $.clock.now(), st.mtimeMs)
   const resposta = await $.ui
-    .ask(`${nomeDe(caminho)} foi mudado fora desta sessão ${quando}. O que fazer?`, {
-      header: 'Colisão',
+    .ask(`${nomeDe(caminho)} foi mudado fora desta sessêo ${quando}. O que fazer?`, {
+      header: 'Colisêo',
       options: [PULAR, PROSSEGUIR, CANCELAR],
     })
     .catch(() => undefined)
@@ -80,9 +80,9 @@ async function decidir($: EngineInterface, caminho: string, cfg: Config): Promis
 }
 
 export const textoColisao = (c: Contagem, lista: readonly string[]) => {
-  if (c.perguntas === 0) return 'Guarda de colisão: nenhuma pergunta nesta sessão.'
+  if (c.perguntas === 0) return 'Guarda de colisêo: nenhuma pergunta nesta sessêo.'
   const linhas = [
-    `Guarda de colisão: perguntei ${c.perguntas} vez(es) nesta sessão.`,
+    `Guarda de colisêo: perguntei ${c.perguntas} vez(es) nesta sessêo.`,
     `  Prosseguir ${c.prosseguir} · Pular ${c.pular} · Cancelar ${c.cancelar} · sem tela ${c.semTela}`,
     '  (muitos "Prosseguir" = falso positivo: ponha o caminho em "ignorar" no /config)',
     ...lista.slice(-10).map(a => `  - ${a}`),
@@ -99,7 +99,7 @@ export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'colisao',
-      description: 'Guarda de colisão: quantas vezes perguntou nesta sessão',
+      description: 'Guarda de colisêo: quantas vezes perguntou nesta sessêo',
     })
     return next(e)
   })

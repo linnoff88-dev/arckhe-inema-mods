@@ -50,7 +50,7 @@ describe('roteador-subagente', () => {
     expect(destino('opus', mapa, 'Plan')).toBe('opus')
   })
 
-  test('desligado (padrão): não mexe em nada', async ($, on) => {
+  test('desligado (padrêo): nêo mexe em nada', async ($, on) => {
     const mundo = mundoDe(on)
     const subiram = engineDeAgentes(on)
     await $.session.start(SESSAO)
@@ -59,7 +59,7 @@ describe('roteador-subagente', () => {
     expect(subiram).toEqual([undefined])
   })
 
-  test('/router on segue o mapa; modelo explícito, fork e teammate ficam como estão', async ($, on) => {
+  test('/router on segue o mapa; modelo explícito, fork e teammate ficam como estêo', async ($, on) => {
     const mundo = mundoDe(on)
     const subiram = engineDeAgentes(on)
     await $.session.start(SESSAO)
@@ -88,7 +88,7 @@ describe('roteador-subagente', () => {
     expect(subiram).toEqual(['sonnet', 'haiku', undefined])
   })
 
-  test('modo salvo no store volta na sessão seguinte', async ($, on) => {
+  test('modo salvo no store volta na sessêo seguinte', async ($, on) => {
     const mundo = mundoDe(on, {}, { modo: 'haiku' })
     const subiram = engineDeAgentes(on)
     await $.session.start(SESSAO)
@@ -104,7 +104,7 @@ describe('roteador-subagente', () => {
     expect((await $.command.run(comando('router', 'status'))).text).toContain('nenhum subagente foi roteado')
     await $.command.run(comando('router', 'on'))
     await $.agent.spawn(spawn('Explore')) // a1 -> haiku
-    await $.agent.spawn(spawn('Plan')) // a2 -> não roteado
+    await $.agent.spawn(spawn('Plan')) // a2 -> nêo roteado
     await $.turn.complete(fimDoSubagente('a1', 'claude-haiku-4-5', 500))
     await $.turn.complete(fimDoSubagente('a2', 'claude-opus-4-1', 900))
     const t = (await $.command.run(comando('router', 'status'))).text ?? ''
@@ -120,7 +120,7 @@ describe('roteador-subagente', () => {
     expect((await $.command.run(comando('router', 'gpt'))).text).toContain('Uso: /router')
   })
 
-  test('faixa opcional desenha em terminal e desktop e desliga pelo botão', { options: { mostrar_faixa: true } }, async ($, on) => {
+  test('faixa opcional desenha em terminal e desktop e desliga pelo botêo', { options: { mostrar_faixa: true } }, async ($, on) => {
     const mundo = mundoDe(on)
     engineDeAgentes(on)
     await $.session.start(SESSAO)
@@ -137,7 +137,7 @@ describe('roteador-subagente', () => {
     await ui.unmount()
   })
 
-  test('sem a opção da faixa, nada é desenhado acima do prompt', async ($, on) => {
+  test('sem a opçêo da faixa, nada é desenhado acima do prompt', async ($, on) => {
     mundoDe(on)
     await $.session.start(SESSAO)
     await $.command.run(comando('router', 'sonnet'))

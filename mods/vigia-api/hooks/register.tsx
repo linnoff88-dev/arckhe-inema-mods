@@ -35,8 +35,8 @@ async function vigiar($: EngineInterface, achado: Achado): Promise<{ deny: strin
   if (resposta === undefined) {
     return {
       deny:
-        `vigia-api: "${achado.nome}" usa serviço pago e não há ninguém na tela para autorizar. ` +
-        'Não tente por outro caminho: peça autorização ao usuário em texto, dizendo qual serviço e para quê. ' +
+        `vigia-api: "${achado.nome}" usa serviço pago e nêo há ninguém na tela para autorizar. ` +
+        'Nêo tente por outro caminho: peça autorizaçêo ao usuário em texto, dizendo qual serviço e para quê. ' +
         `Ele pode liberar com /vigia autorizar ${achado.padrao.trim()}`,
     }
   }
@@ -46,9 +46,9 @@ async function vigiar($: EngineInterface, achado: Achado): Promise<{ deny: strin
     await $.store.set(PREFIXO + achado.padrao, { ate, nome: achado.nome })
     return undefined
   }
-  // "Negar" ou texto livre: não roda.
+  // "Negar" ou texto livre: nêo roda.
   return {
-    deny: `vigia-api: o usuário NÃO autorizou o uso de "${achado.nome}" (serviço pago). Não tente por outro caminho; pergunte ao usuário como seguir.`,
+    deny: `vigia-api: o usuário NêO autorizou o uso de "${achado.nome}" (serviço pago). Nêo tente por outro caminho; pergunte ao usuário como seguir.`,
   }
 }
 
@@ -64,7 +64,7 @@ async function listar($: EngineInterface) {
     }
     linhas.push(`  - ${chave.slice(PREFIXO.length)} (${a.nome}): falta ${restante(a.ate, agora)}`)
   }
-  if (linhas.length === 0) return 'Vigia de API: nenhuma autorização ativa. Cada uso pago vai perguntar.'
+  if (linhas.length === 0) return 'Vigia de API: nenhuma autorizaçêo ativa. Cada uso pago vai perguntar.'
   return ['Vigia de API: autorizações ativas (valem para todas as sessões abertas):', ...linhas, '/vigia limpar apaga todas.'].join('\n')
 }
 
@@ -75,7 +75,7 @@ async function limpar($: EngineInterface) {
     await $.store.delete(chave)
     n++
   }
-  return n === 0 ? 'Vigia de API: nada para limpar.' : `Vigia de API: ${n} autorização(ões) apagada(s). Cada uso pago volta a perguntar.`
+  return n === 0 ? 'Vigia de API: nada para limpar.' : `Vigia de API: ${n} autorizaçêo(ões) apagada(s). Cada uso pago volta a perguntar.`
 }
 
 export const register: Register = (on, options) => {
@@ -85,7 +85,7 @@ export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'vigia',
-      description: 'Vigia de API paga: autorizações ativas (args: limpar | autorizar <padrão>)',
+      description: 'Vigia de API paga: autorizações ativas (args: limpar | autorizar <padrêo>)',
     })
     return next(e)
   })
@@ -106,7 +106,7 @@ export const register: Register = (on, options) => {
       const alvo = resto.join(' ')
       const padrao = [...ferramentas, ...comandos].find(p => p.trim() === alvo)
       if (padrao === undefined) {
-        return { text: `Vigia de API: "${alvo}" não está nas listas. Use um padrão exatamente como aparece no /config.` }
+        return { text: `Vigia de API: "${alvo}" nêo está nas listas. Use um padrêo exatamente como aparece no /config.` }
       }
       await $.store.set(PREFIXO + padrao, { ate: (await $.clock.now()) + UMA_HORA, nome: alvo })
       return { text: `Vigia de API: "${alvo}" autorizado por 1 hora.` }

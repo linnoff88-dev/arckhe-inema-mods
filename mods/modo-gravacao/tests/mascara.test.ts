@@ -2,7 +2,7 @@ import { describe, expect, test } from 'claude-code/testing'
 
 import { mascarar, mascararTudo, regrasExtras, TEXTO_DE_FALHA } from '../hooks/mascara'
 
-// Cada caso: [entrada, o que NÃO pode sobrar na saída, o que deve aparecer no lugar]
+// Cada caso: [entrada, o que NêO pode sobrar na saída, o que deve aparecer no lugar]
 const POSITIVOS: [string, string, string][] = [
   ['fale com fulano.silva@exemplo.com hoje', 'fulano.silva@exemplo.com', '[e-mail]'],
   ['contato: a_b+tag@sub.dominio.com.br.', 'a_b+tag@sub.dominio.com.br', '[e-mail]'],
@@ -45,10 +45,10 @@ const POSITIVOS: [string, string, string][] = [
   ['-----BEGIN OPENSSH PRIVATE KEY-----\nAAAAB3Nza\n-----END OPENSSH PRIVATE KEY-----', 'AAAAB3Nza', '[chave privada oculta]'],
 ]
 
-// Coisas comuns em sessão de programação que NÃO podem virar máscara.
+// Coisas comuns em sessêo de programaçêo que NêO podem virar máscara.
 const NEGATIVOS = [
-  'versão v1.2.3 do pacote',
-  'versão 2.1.289',
+  'versêo v1.2.3 do pacote',
+  'versêo 2.1.289',
   'data 2026-10-05 às 15:57',
   'hora 15:57:00',
   'cor #FFB000 e #fff',
@@ -65,7 +65,7 @@ const NEGATIVOS = [
   'string sk-curta',
   'tamanho 1.234 linhas',
   'IP inválido 999.1.1.1',
-  'versão 1.2.3.4.5',
+  'versêo 1.2.3.4.5',
   '"keyboard": "abnt2"',
 ]
 
@@ -81,7 +81,7 @@ describe('mascarar: positivos', () => {
 
 describe('mascarar: negativos', () => {
   for (const entrada of NEGATIVOS) {
-    test(`não mexe: ${entrada}`, () => {
+    test(`nêo mexe: ${entrada}`, () => {
       expect(mascarar(entrada)).toBe(entrada)
     })
   }
@@ -93,7 +93,7 @@ describe('mascarar: casos gerais', () => {
     expect(s).toBe('[e-mail] em [ip] pagou R$ ***')
   })
 
-  test('texto vazio e não-string passam', () => {
+  test('texto vazio e nêo-string passam', () => {
     expect(mascarar('')).toBe('')
     expect(mascarar(undefined as unknown as string)).toBe(undefined as unknown as string)
   })

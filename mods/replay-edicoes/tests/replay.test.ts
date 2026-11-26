@@ -46,7 +46,7 @@ describe('replay-edicoes', () => {
     expect(mundo.comandos).toEqual(['replay'])
   })
 
-  test('cada edição que deu certo vira um passo, na ordem; Read e falhas ficam de fora', () => {
+  test('cada ediçêo que deu certo vira um passo, na ordem; Read e falhas ficam de fora', () => {
     const passos = passosDe(CONVERSA, 40)
     expect(passos.map(p => `${p.ferramenta} ${p.caminho}`)).toEqual(['Write /work/novo.ts', 'Edit /work/novo.ts', 'MultiEdit /work/x.md'])
     expect(passos[0]?.diff).toBe('@@ -0,0 +1,2 @@\n+linha 1\n+linha 2')
@@ -80,11 +80,11 @@ describe('replay-edicoes', () => {
     expect(d.diff).toBe('@@ -1,2 +1,1 @@\n-a\n-b\n+xy')
   })
 
-  test('/replay sem edições avisa e não abre painel', async ($, on) => {
+  test('/replay sem edições avisa e nêo abre painel', async ($, on) => {
     const mundo = mundoDe(on)
     await $.session.start(SESSAO)
     const r = await $.command.run(comando('replay'))
-    expect(r.text).toContain('Nenhuma edição')
+    expect(r.text).toContain('Nenhuma ediçêo')
     expect(mundo.abertos).toEqual([])
   })
 
@@ -93,7 +93,7 @@ describe('replay-edicoes', () => {
     mundo.mensagens = CONVERSA
     await $.session.start(SESSAO)
     const r = await $.command.run(comando('replay'))
-    expect(r.text).toContain('3 edição(ões). Mostrando o passo 1')
+    expect(r.text).toContain('3 ediçêo(ões). Mostrando o passo 1')
     expect(mundo.abertos).toEqual(['replay-edicoes'])
     const r2 = await $.command.run(comando('replay', 'ultimo'))
     expect(r2.text).toContain('passo 3')

@@ -2,9 +2,9 @@
 // /gravar on: as mensagens do transcript (sua, do Claude, chamadas e resultados de
 // ferramentas, saída de comandos) passam a ser DESENHADAS com e-mails, tokens, IPs,
 // telefones, CPF/CNPJ, valores em dinheiro, a pasta /home/<usuario> e linhas CHAVE=valor
-// mascarados. Só o desenho muda: o que o modelo lê e o que fica salvo na conversa não
+// mascarados. Só o desenho muda: o que o modelo lê e o que fica salvo na conversa nêo
 // mudam. Uma faixa vermelha acima do prompt avisa que está gravando. /gravar off volta.
-// REDUZ o risco, não garante (ver README).
+// REDUZ o risco, nêo garante (ver README).
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, RenderInput } from 'claude-code'
 
@@ -35,7 +35,7 @@ export const register: Register = (on, options) => {
     await carregar($)
     await $.command.register({
       name: 'gravar',
-      description: 'Modo gravação: mascara dados sensíveis na tela (args: on | off)',
+      description: 'Modo gravaçêo: mascara dados sensíveis na tela (args: on | off)',
     })
     return next(e)
   })
@@ -48,12 +48,12 @@ export const register: Register = (on, options) => {
       await $.store.set(CHAVE_LIGADO, valor)
       return {
         text: valor
-          ? 'Modo gravação LIGADO. O que já está na tela é redesenhado mascarado; revise o vídeo antes de publicar.'
-          : 'Modo gravação desligado.',
+          ? 'Modo gravaçêo LIGADO. O que já está na tela é redesenhado mascarado; revise o vídeo antes de publicar.'
+          : 'Modo gravaçêo desligado.',
       }
     }
     const estado = (await read($, ligado)) ? 'LIGADO' : 'desligado'
-    return { text: `Modo gravação ${estado}. Use /gravar on ou /gravar off.` }
+    return { text: `Modo gravaçêo ${estado}. Use /gravar on ou /gravar off.` }
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {

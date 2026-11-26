@@ -1,8 +1,8 @@
 // registrar-falha — quando comandos do terminal (Bash) falham várias vezes no mesmo
-// turno, aparece uma faixa acima do prompt com o botão [registrar falha no FALHAS.md].
-// O botão escreve no prompt o pedido da linha-modelo do changelog de falhas, com a data
+// turno, aparece uma faixa acima do prompt com o botêo [registrar falha no FALHAS.md].
+// O botêo escreve no prompt o pedido da linha-modelo do changelog de falhas, com a data
 // de hoje e o primeiro comando que falhou; a pessoa revisa e envia. /falha abre a faixa
-// na mão. O mod não envia nada sozinho e não escreve no FALHAS.md: quem escreve é o Claude,
+// na mêo. O mod nêo envia nada sozinho e nêo escreve no FALHAS.md: quem escreve é o Claude,
 // depois que a pessoa manda o pedido.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
@@ -30,7 +30,7 @@ export const comandoCurto = (comando: string, limite = LIMITE_COMANDO) => {
 }
 
 export const pedidoDeRegistro = (data: string, comando: string) =>
-  `Registre no FALHAS.md uma linha: | ${data} | <o que quebrou> | <menor correção> | prompt | infra | — sobre: ${
+  `Registre no FALHAS.md uma linha: | ${data} | <o que quebrou> | <menor correçêo> | prompt | infra | — sobre: ${
     comando === '' ? '<descreva a falha>' : comando
   }`
 
@@ -47,9 +47,9 @@ async function preencher($: EngineInterface) {
   const texto = pedidoDeRegistro(data, await read($, primeiro))
   const r = await $.prompt.fill({ text: texto, mode: 'append' }).catch(() => undefined)
   if (r?.isFilled === true) {
-    $.ui.toast('Pedido escrito no prompt: complete o que quebrou e a correção, depois envie.')
+    $.ui.toast('Pedido escrito no prompt: complete o que quebrou e a correçêo, depois envie.')
   } else {
-    $.ui.toast('Não consegui escrever no prompt. Use /falha para ver o pedido.')
+    $.ui.toast('Nêo consegui escrever no prompt. Use /falha para ver o pedido.')
   }
   await update($, forcada, () => false)
   await update($, dispensada, () => true)
@@ -82,7 +82,7 @@ export const register: Register = (on, options) => {
 
   on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
     const ran = await next(e)
-    // `deny` aqui é só a recusa de um plugin acima deste; a recusa de permissão do
+    // `deny` aqui é só a recusa de um plugin acima deste; a recusa de permissêo do
     // engine chega como isError e conta (limite documentado no README).
     if (ran.deny === undefined && ran.isError === true) {
       await update($, erros, n => n + 1)
@@ -99,7 +99,7 @@ export const register: Register = (on, options) => {
     return {
       text: [
         `Faixa aberta acima do prompt (${n} comando(s) com erro neste turno).`,
-        `Pedido que o botão escreve: ${pedidoDeRegistro(data, await read($, primeiro))}`,
+        `Pedido que o botêo escreve: ${pedidoDeRegistro(data, await read($, primeiro))}`,
       ].join('\n'),
     }
   })

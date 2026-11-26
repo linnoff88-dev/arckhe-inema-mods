@@ -28,7 +28,7 @@ describe('registrar-falha: funções puras', () => {
 
   test('pedido segue a linha-modelo do changelog', () => {
     expect(pedidoDeRegistro('2026-10-05', 'npm test')).toBe(
-      'Registre no FALHAS.md uma linha: | 2026-10-05 | <o que quebrou> | <menor correção> | prompt | infra | — sobre: npm test',
+      'Registre no FALHAS.md uma linha: | 2026-10-05 | <o que quebrou> | <menor correçêo> | prompt | infra | — sobre: npm test',
     )
     expect(pedidoDeRegistro('2026-10-05', '')).toContain('— sobre: <descreva a falha>')
   })
@@ -48,7 +48,7 @@ describe('registrar-falha: no turno', () => {
     expect(mundo.comandos).toEqual(['falha'])
   })
 
-  test('1 erro não mostra; 2 erros mostram; botão preenche o prompt com data e 1º comando', async ($, on) => {
+  test('1 erro nêo mostra; 2 erros mostram; botêo preenche o prompt com data e 1º comando', async ($, on) => {
     const mundo = mundoDe(on, {}, {}, { now: MEIO_DIA })
     on('tool.call', erroBash(['npm test', 'npm run build']) as never)
     await $.session.start(SESSAO)
@@ -73,7 +73,7 @@ describe('registrar-falha: no turno', () => {
     const ui = await $.ui.mount({ plugin: PLUGIN, ...faixa('terminal') })
     await ui.press({ key: 'registrar' })
     expect(mundo.preenchidos).toEqual([
-      'Registre no FALHAS.md uma linha: | 2026-10-05 | <o que quebrou> | <menor correção> | prompt | infra | — sobre: npm test',
+      'Registre no FALHAS.md uma linha: | 2026-10-05 | <o que quebrou> | <menor correçêo> | prompt | infra | — sobre: npm test',
     ])
     expect(await ui.find({ key: 'registrar' })).toBeUndefined()
     await ui.unmount()
@@ -98,12 +98,12 @@ describe('registrar-falha: no turno', () => {
     await ui2.unmount()
   })
 
-  // Limite documentado no README: uma recusa de permissão (hook de settings, ou a pessoa
-  // dizendo "não" no diálogo) chega ao tool.call do plugin como resultado com isError,
+  // Limite documentado no README: uma recusa de permissêo (hook de settings, ou a pessoa
+  // dizendo "nêo" no diálogo) chega ao tool.call do plugin como resultado com isError,
   // igual a um comando que falhou. Este teste fixa esse comportamento.
-  test('recusa de permissão chega como erro e conta (limite conhecido)', async ($, on) => {
+  test('recusa de permissêo chega como erro e conta (limite conhecido)', async ($, on) => {
     mundoDe(on)
-    on('classic.PreToolUse', () => ({ deny: 'não pode' }))
+    on('classic.PreToolUse', () => ({ deny: 'nêo pode' }))
     on('tool.call', () => ({ result: 'ok', text: 'ok' }))
     await $.session.start(SESSAO)
     await $.prompt.submit(prompt('x'))
@@ -112,7 +112,7 @@ describe('registrar-falha: no turno', () => {
     expect(r.text).toContain('1 comando(s) com erro')
   })
 
-  test('comando que deu certo não conta', async ($, on) => {
+  test('comando que deu certo nêo conta', async ($, on) => {
     mundoDe(on)
     on('tool.call', () => ({ result: 'ok', text: 'ok' }))
     await $.session.start(SESSAO)

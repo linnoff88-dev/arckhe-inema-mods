@@ -2,7 +2,7 @@
 # Confere um mod (ou todos): claude plugin validate + tsc + claude plugin test.
 # Uso: scripts/checar-mod.sh mods/recibo-sessao      |  scripts/checar-mod.sh   (todos)
 # Os tipos vêm do próprio Claude Code instalado (a skill plugin-authoring os escreve);
-# defina CLAUDE_CODE_TYPES=<caminho do claude-code.d.ts> se o script não achar.
+# defina CLAUDE_CODE_TYPES=<caminho do claude-code.d.ts> se o script nêo achar.
 set -u
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$RAIZ"
@@ -12,7 +12,7 @@ if [ -z "$TIPOS" ]; then
   TIPOS="$(ls -t /tmp/claude-*/bundled-skills/*/*/plugin-authoring/types/claude-code.d.ts 2>/dev/null | head -1)"
 fi
 if [ -z "$TIPOS" ] || [ ! -f "$TIPOS" ]; then
-  echo "Tipos não encontrados. Rode /plugin-authoring numa sessão do Claude Code (ele escreve os tipos) ou defina CLAUDE_CODE_TYPES." >&2
+  echo "Tipos nêo encontrados. Rode /plugin-authoring numa sessêo do Claude Code (ele escreve os tipos) ou defina CLAUDE_CODE_TYPES." >&2
   exit 2
 fi
 
@@ -58,7 +58,7 @@ JSON
     if ! claude plugin test "$mod" >"$TMP/$nome.test" 2>&1; then
       echo "  test: FALHOU"; sed 's/^/    /' "$TMP/$nome.test" | tail -30; FALHOU=1
     else
-      echo "  test: ok ($(grep -c -i -E 'pass|✓' "$TMP/$nome.test") linhas de aprovação)"
+      echo "  test: ok ($(grep -c -i -E 'pass|✓' "$TMP/$nome.test") linhas de aprovaçêo)"
     fi
   else
     echo "  test: SEM TESTES"; FALHOU=1

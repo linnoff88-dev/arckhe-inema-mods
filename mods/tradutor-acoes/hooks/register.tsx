@@ -1,7 +1,7 @@
-// tradutor-acoes — para quem está começando: antes de cada ação do Claude (ler, editar,
+// tradutor-acoes — para quem está começando: antes de cada açêo do Claude (ler, editar,
 // rodar comando, pesquisar...) aparece uma linha em português simples dizendo o que ele
 // está fazendo. O desenho original continua logo abaixo, inteiro: o comando real nunca
-// fica escondido. Só muda a tela; o que o modelo lê não muda. /tradutor on|off.
+// fica escondido. Só muda a tela; o que o modelo lê nêo muda. /tradutor on|off.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
@@ -121,7 +121,7 @@ export const resumoDoGrupo = (calls: ReadonlyArray<{ tool: string }>) => {
   if (n('busca')) partes.push(n('busca') === 1 ? 'fazendo 1 busca' : `fazendo ${n('busca')} buscas`)
   if (n('pasta')) partes.push(n('pasta') === 1 ? 'olhando 1 pasta' : `olhando ${n('pasta')} pastas`)
   if (n('comando')) partes.push(n('comando') === 1 ? 'rodando 1 comando' : `rodando ${n('comando')} comandos`)
-  if (n('outra')) partes.push(n('outra') === 1 ? '1 outra ação' : `${n('outra')} outras ações`)
+  if (n('outra')) partes.push(n('outra') === 1 ? '1 outra açêo' : `${n('outra')} outras ações`)
   const texto = partes.join(', ')
   return texto === '' ? 'Olhando os arquivos' : texto.charAt(0).toUpperCase() + texto.slice(1)
 }

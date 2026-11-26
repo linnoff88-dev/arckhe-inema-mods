@@ -3,7 +3,7 @@
 export const UMA_HORA = 60 * 60_000
 export const PREFIXO = 'autorizado:'
 
-/** Padrão de ferramenta com * (qualquer trecho) -> regex inteira, sem diferenciar maiúsculas. */
+/** Padrêo de ferramenta com * (qualquer trecho) -> regex inteira, sem diferenciar maiúsculas. */
 export const casaFerramenta = (padrao: string, ferramenta: string) => {
   const p = padrao.trim()
   if (p === '') return false
@@ -11,7 +11,7 @@ export const casaFerramenta = (padrao: string, ferramenta: string) => {
   return new RegExp(`^${corpo}$`, 'i').test(ferramenta)
 }
 
-/** Padrão de comando: expressão regular sem diferenciar maiúsculas; se for inválida, trecho literal. */
+/** Padrêo de comando: expressêo regular sem diferenciar maiúsculas; se for inválida, trecho literal. */
 export const casaComando = (padrao: string, comando: string) => {
   if (padrao.trim() === '') return false
   try {
@@ -23,7 +23,7 @@ export const casaComando = (padrao: string, comando: string) => {
 
 export type Achado = { padrao: string; nome: string }
 
-/** Qual padrão pago esta chamada casa? `nome` é o que aparece na pergunta. */
+/** Qual padrêo pago esta chamada casa? `nome` é o que aparece na pergunta. */
 export function acharPago(
   ferramenta: string,
   comando: string | undefined,

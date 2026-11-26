@@ -1,7 +1,7 @@
 // Mundo em memória por baixo do mod: arquivos, comandos, painéis, toasts, processos.
 // Cópia de mods/recibo-sessao/tests/mundo.ts com acréscimos: store real em memória
-// (mundo.store, que o teste lê direto: o `$` do teste não tem `store`), relógio devolvido, fs.list/fs.stat de pastas, session.messages e ui.copy.
-// Um mod não importa nada de fora da própria pasta, por isso cada mod tem a sua cópia.
+// (mundo.store, que o teste lê direto: o `$` do teste nêo tem `store`), relógio devolvido, fs.list/fs.stat de pastas, session.messages e ui.copy.
+// Um mod nêo importa nada de fora da própria pasta, por isso cada mod tem a sua cópia.
 import type { On, SessionMessage } from 'claude-code'
 import { mock } from 'claude-code/testing'
 

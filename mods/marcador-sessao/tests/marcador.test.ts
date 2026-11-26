@@ -35,14 +35,14 @@ describe('marcador-sessao', () => {
     expect(salvo[0]?.tldr.length).toBeLessThanOrEqual(201)
   })
 
-  test('marcadores de outro projeto não aparecem', async ($, on) => {
+  test('marcadores de outro projeto nêo aparecem', async ($, on) => {
     mundoDe(on, {}, { store: { 'marcadores:/outro': [{ nome: 'alheio', hora: 0, indice: 1, tldr: 'x' }] } })
     await $.session.start(SESSAO)
     const r = await $.command.run(comando('marcar', 'abrir'))
     expect(r.text).toContain('Nenhum marcador neste projeto')
   })
 
-  test('mesmo nome atualiza; apagar remove; nome que não existe avisa', async ($, on) => {
+  test('mesmo nome atualiza; apagar remove; nome que nêo existe avisa', async ($, on) => {
     const mundo = mundoDe(on)
     mundo.mensagens = CONVERSA
     await $.session.start(SESSAO)
@@ -50,12 +50,12 @@ describe('marcador-sessao', () => {
     const r = await $.command.run(comando('marcar', 'Ponto'))
     expect(r.text).toContain('atualizado')
     expect((mundo.store.get('marcadores:/work') as unknown[]).length).toBe(1)
-    expect((await $.command.run(comando('marcar', 'apagar sumido'))).text).toBe("Não achei o marcador 'sumido'.")
+    expect((await $.command.run(comando('marcar', 'apagar sumido'))).text).toBe("Nêo achei o marcador 'sumido'.")
     expect((await $.command.run(comando('marcar', 'apagar ponto'))).text).toBe("Marcador 'ponto' apagado.")
     expect(mundo.store.get('marcadores:/work') as unknown[]).toEqual([])
   })
 
-  test('marcadores sobrevivem a uma sessão nova (vêm do store)', async ($, on) => {
+  test('marcadores sobrevivem a uma sessêo nova (vêm do store)', async ($, on) => {
     mundoDe(on, {}, { store: { 'marcadores:/work': [{ nome: 'ontem', hora: 0, indice: 7, tldr: 'parei nos testes' }] } })
     await $.session.start(SESSAO)
     const r = await $.command.run(comando('marcar'))

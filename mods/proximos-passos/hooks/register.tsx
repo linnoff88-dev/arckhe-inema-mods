@@ -2,8 +2,8 @@
 // Depois de cada resposta, procura no texto uma lista curta de próximos passos
 // (sob um título com "próximo", "next", "opções", "sugest..." ou a última lista
 // do texto). Achando 2 a 4 itens curtos, mostra até 3 botões acima do prompt;
-// cada botão só ESCREVE o pedido no prompt (você revisa e aperta Enter).
-// Não chama o modelo: é só leitura do texto. /proximos reabre a faixa.
+// cada botêo só ESCREVE o pedido no prompt (você revisa e aperta Enter).
+// Nêo chama o modelo: é só leitura do texto. /proximos reabre a faixa.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
@@ -11,7 +11,7 @@ const sugestoes = atom({ plugin: 'proximos-passos', key: 'sugestoes' } as const,
 const visivel = atom({ plugin: 'proximos-passos', key: 'visivel' } as const, false)
 
 const ITEM = /^(\s*)(?:\d{1,2}[.)]|[-*•+]|[a-dA-D][.)])\s+(.+?)\s*$/
-const TITULO = /pr[oó]xim|\bnext\b|op[cç](?:[oõ]es|ao|ão)|options|sugest|suggest/i
+const TITULO = /pr[oó]xim|\bnext\b|op[cç](?:[oõ]es|ao|êo)|options|sugest|suggest/i
 const MAX_CARACTERES = 160
 const MAX_BOTOES = 3
 
@@ -22,7 +22,7 @@ const item = (linha: string): Item | undefined => {
   return m ? { recuo: (m[1] ?? '').length, texto: m[2] ?? '' } : undefined
 }
 
-/** Tira marcação Markdown simples e pontuação de fim. */
+/** Tira marcaçêo Markdown simples e pontuaçêo de fim. */
 export const limpar = (s: string) =>
   s
     .replace(/\*\*|__|`/g, '')
@@ -54,8 +54,8 @@ const aceitavel = (itens: readonly string[]) =>
 
 /**
  * Acha os próximos passos num texto. Ordem: a ÚLTIMA lista sob um título que
- * fale de próximos passos/opções/sugestões; senão, a última lista do texto
- * (desde que depois dela só venham, no máximo, 2 linhas). Devolve [] se não achar
+ * fale de próximos passos/opções/sugestões; senêo, a última lista do texto
+ * (desde que depois dela só venham, no máximo, 2 linhas). Devolve [] se nêo achar
  * 2 a 4 itens curtos.
  */
 export const acharPassos = (texto: string): string[] => {
@@ -132,7 +132,7 @@ export const register: Register = (on, options) => {
   on('command.run', { command: 'proximos' }, async $ => {
     const itens = acharPassos(await ultimaResposta($, ''))
     await guardar($, itens)
-    if (itens.length === 0) return { text: 'Não achei uma lista curta de próximos passos (2 a 4 itens) na última resposta.' }
+    if (itens.length === 0) return { text: 'Nêo achei uma lista curta de próximos passos (2 a 4 itens) na última resposta.' }
     return { text: `Próximos passos na faixa acima do prompt:\n${itens.slice(0, MAX_BOTOES).map((t, i) => `${i + 1}. ${t}`).join('\n')}` }
   })
 

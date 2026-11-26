@@ -1,7 +1,7 @@
 // marcador-sessao — "onde eu estava mesmo?"
-// /marcar <nome> guarda um marcador: nome, hora, posição na conversa e um resumo
+// /marcar <nome> guarda um marcador: nome, hora, posiçêo na conversa e um resumo
 // (o começo da última resposta do Claude; nenhum modelo é chamado). Os marcadores ficam
-// guardados por projeto (pasta) e sobrevivem ao fim da sessão.
+// guardados por projeto (pasta) e sobrevivem ao fim da sessêo.
 // /marcar abrir mostra a lista num painel com [colar no prompt]; /marcar apagar <nome> remove.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, SessionMessage } from 'claude-code'
@@ -70,7 +70,7 @@ export const register: Register = (on, options) => {
     await update($, cwdAtom, () => e.cwd)
     await $.command.register({
       name: 'marcar',
-      description: 'Marcador de sessão (args: <nome> | abrir | apagar <nome>)',
+      description: 'Marcador de sessêo (args: <nome> | abrir | apagar <nome>)',
     })
     const lista = await lerDoStore($, e.cwd)
     await update($, marcadoresAtom, () => lista)
@@ -99,7 +99,7 @@ export const register: Register = (on, options) => {
       const nome = limparNome(resto.join(' '))
       if (nome === '') return { text: 'Diga qual: /marcar apagar <nome>' }
       const sobra = lista.filter(m => m.nome.toLowerCase() !== nome.toLowerCase())
-      if (sobra.length === lista.length) return { text: `Não achei o marcador '${nome}'.` }
+      if (sobra.length === lista.length) return { text: `Nêo achei o marcador '${nome}'.` }
       await gravar($, cwd, sobra)
       return { text: `Marcador '${nome}' apagado.` }
     }
@@ -120,7 +120,7 @@ export const register: Register = (on, options) => {
 
     const colar = async (m: Marcador) => {
       const r = await $.prompt.fill({ text: textoParaColar(m) }).catch(() => undefined)
-      $.ui.toast(r?.isFilled === true ? `Resumo de '${m.nome}' colado no prompt.` : 'Não consegui colar no prompt.')
+      $.ui.toast(r?.isFilled === true ? `Resumo de '${m.nome}' colado no prompt.` : 'Nêo consegui colar no prompt.')
     }
 
     if (lista.length === 0) {

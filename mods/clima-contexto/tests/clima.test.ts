@@ -15,7 +15,7 @@ const fimDeTurno = (answer = 'ok') => ({
 })
 
 describe('clima-contexto: contas', () => {
-  test('faixas do clima nos limiares padrão', () => {
+  test('faixas do clima nos limiares padrêo', () => {
     expect(climaDe(10, L).palavra).toBe('limpo')
     expect(climaDe(49, L).simbolo).toBe('○')
     expect(climaDe(50, L).palavra).toBe('nublado')
@@ -45,7 +45,7 @@ describe('clima-contexto: contas', () => {
   })
 })
 
-describe('clima-contexto: sessão', () => {
+describe('clima-contexto: sessêo', () => {
   test('registra /contexto e /handoff-agora', async ($, on) => {
     const mundo = mundoDe(on)
     await $.session.start(SESSAO)
@@ -155,7 +155,7 @@ describe('clima-contexto: sessão', () => {
     expect(mundo.preenchidos).toEqual(['/clear'])
   })
 
-  test('handoff automático desligado (padrão): nada roda mesmo em tempestade', async ($, on) => {
+  test('handoff automático desligado (padrêo): nada roda mesmo em tempestade', async ($, on) => {
     const mundo = mundoDe(on)
     mundo.disponiveis = ['session-handoff']
     await $.session.start(SESSAO)
@@ -179,7 +179,7 @@ describe('clima-contexto: sessão', () => {
     expect(mundo.executados).not.toContain('clear')
   })
 
-  test('turno de subagente não mexe no gráfico', async ($, on) => {
+  test('turno de subagente nêo mexe no gráfico', async ($, on) => {
     const mundo = mundoDe(on)
     await $.session.start(SESSAO)
     mundo.uso = usoCom(60)
