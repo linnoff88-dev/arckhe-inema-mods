@@ -1,8 +1,8 @@
 ï»¿# ARCKHÉ-mods ê¢â¬â Kit ARCKHÉ de mods do Claude Code
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -123,6 +123,6 @@ Feito pelo [ARCKHÉ AI](https://ARCKHÉ AI): conteêÂºdo aberto e gratuito s
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
