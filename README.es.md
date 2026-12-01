@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![ARCKHÉ-mods — Kit ARCKHÉ de mods para Claude Code](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![ARCKHÉ-mods — Kit ARCKHÉ de mods para Claude Code](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-arckhe-mods/arckhe-/guia/es/)
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-arckhe-mods/arckhe-/guia/es/**
 
 **18 mods listos para usar**, para Claude Code: protecciones contra daños, un panel del contexto, recibo de lo que se creó y otros. Cada mod es un accesorio: lo enciendes, lo usas y lo apagas cuando quieras, sin tocar el motor.
 
