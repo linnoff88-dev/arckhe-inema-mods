@@ -112,4 +112,4 @@ Rode `bash scripts/mods-doctor.sh`. Se um mod quebrar, desligue com `claude plug
 
 ---
 
-Feito pelo [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-inema-mods): conteúdo aberto e gratuito sobre IA.
+Feito pelo [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-inema-mods/guia/index.html): conteúdo aberto e gratuito sobre IA.
