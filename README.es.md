@@ -17,7 +17,7 @@ Probado en **Claude Code 2.1.289** (terminal y app de escritorio). La API de mod
 ## Instalar (2 comandos)
 
 ```bash
-claude plugin marketplace add linnoff88-dev/ARCKHÉ-mods
+claude plugin marketplace add linnoff88-dev/arckhe-inema-mods
 claude plugin install freio-de-mao@ARCKHÉ-mods
 ```
 
@@ -112,4 +112,4 @@ Ejecuta `bash scripts/mods-doctor.sh`. Si un mod se rompe, apágalo con `claude 
 
 ---
 
-Hecho por [ARCKHÉ AI](https://ARCKHÉ AI): contenido abierto y gratuito sobre IA.
+Hecho por [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/): contenido abierto y gratuito sobre IA.

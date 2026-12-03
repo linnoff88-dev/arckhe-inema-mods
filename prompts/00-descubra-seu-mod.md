@@ -31,7 +31,7 @@ PASSO 3 · Nota de cada mod (0 a 3 em cada item, some; empate = o mais seguro)
 Antes de pontuar, pergunte: uma configuraçêo, o CLAUDE.md, um hook do settings.json ou uma skill já resolve? Se sim, diga e descarte o mod. Mod é para o que precisa desenhar na tela ou entrar no meio de uma açêo.
 
 PASSO 4 · Biblioteca (use só estes; a primeira opçêo de cada linha é do kit ARCKHÉ-mods, em português)
-Instalaçêo do ARCKHÉ-mods: `claude plugin marketplace add linnoff88-dev/ARCKHÉ-mods` e depois `claude plugin install <mod>@ARCKHÉ-mods`. Nenhum dos 18 chama o modelo, a internet ou serviço pago.
+Instalaçêo do ARCKHÉ-mods: `claude plugin marketplace add linnoff88-dev/arckhe-inema-mods` e depois `claude plugin install <mod>@ARCKHÉ-mods`. Nenhum dos 18 chama o modelo, a internet ou serviço pago.
 Alternativas:
 - Claude Mods Starter Kit (Prompt Advisers, MIT): `claude plugin marketplace add promptadvisers/claude-mods-starter-kit` e `claude plugin install <mod>@claude-mods-kit`.
 - Oficiais da Anthropic (blast-radius, replay-theater, token-weather): `git clone https://github.com/anthropics/claude-code-playground.git`, `cd claude-code-playground/claude-code/mods` e `claude --plugin-dir ./<mod>` (uma sessêo) ou `claude plugin marketplace add ./` e `claude plugin install <mod>@claude-code-playground-mods --scope user`.
