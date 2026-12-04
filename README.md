@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![arckhe-mods — Kit ARCKHÉ AI de mods do Claude Code](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-arckhe-mods/arckhe-mods/guia/)
+[![arckhe-mods — Kit ARCKHÉ AI de mods do Claude Code](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-mods/guia/)
 
 ## 📖 Guia de uso
 
-Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-arckhe-mods/arckhe-mods/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-mods/guia/**
 
 **18 mods prontos, em português**, para o Claude Code: proteções contra estrago, um painel do contexto, recibo do que foi criado e outros. Cada mod é um acessório: você liga, usa e desliga quando quiser, sem mexer no motor.
 
@@ -64,7 +64,7 @@ Troque `freio-de-mao` pelo mod que quiser (tabela abaixo). Depois abra uma sess�
 |---|---|---|
 | [tradutor-acoes](mods/tradutor-acoes) | Explica em português simples cada ação ("Editando arquivo X"), sem esconder o comando real | `/tradutor` |
 | [mapa-calor](mods/mapa-calor) | Mapa das pastas do projeto por quantidade/tamanho | `/mapa` |
-| [tema-arckhe](mods/tema-arckhe) | Rodapé com marca, projeto e hora, para lives | `/tema on` |
+| [tema-arckhe](https://linnoff88-dev.github.io/arckhe-mods/) | Rodapé com marca, projeto e hora, para lives | `/tema on` |
 | [bichinho](mods/bichinho) | Um bichinho que "come" os arquivos lidos (só por diversão) | `/bichinho on` |
 
 Cada pasta tem um README com comandos, opções e **limites honestos** do mod.
@@ -112,4 +112,4 @@ Rode `bash scripts/mods-doctor.sh`. Se um mod quebrar, desligue com `claude plug
 
 ---
 
-Feito pelo [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-inema-mods/guia/index.html): conteúdo aberto e gratuito sobre IA.
+Feito pelo [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-mods/guia/index.html): conteúdo aberto e gratuito sobre IA.

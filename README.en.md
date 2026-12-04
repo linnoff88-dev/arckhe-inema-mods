@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![ARCKHÉ-mods — ARCKHÉ kit of Claude Code mods](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-arckhe-mods/arckhe-/guia/en/)
+[![ARCKHÉ-mods — ARCKHÉ kit of Claude Code mods](https://linnoff88-dev.github.io/arckhe-mods/guia/)](https://linnoff88-dev.github.io/arckhe-mods/guia/en/)
 
 ## 📖 User guide
 
-Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-arckhe-mods/arckhe-/guia/en/**
+Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-mods/guia/en/**
 
 **18 ready-made mods, with Portuguese names and commands**, for Claude Code: protections against damage, a context panel, a receipt of what was created and more. Each mod is an accessory: you turn it on, use it and turn it off whenever you want, without touching the engine.
 
@@ -17,7 +17,7 @@ Tested on **Claude Code 2.1.289** (terminal and desktop app). The mods API is st
 ## Install (2 commands)
 
 ```bash
-claude plugin marketplace add linnoff88-dev/arckhe-inema-mods
+claude plugin marketplace add linnoff88-dev/arckhe-mods
 claude plugin install freio-de-mao@ARCKHÉ-mods
 ```
 
@@ -64,7 +64,7 @@ Replace `freio-de-mao` (handbrake) with the mod you want (table below). Then ope
 |---|---|---|
 | [tradutor-acoes](mods/tradutor-acoes) (action translator) | Explains each action in plain language ("Editing file X"), without hiding the real command | `/tradutor` |
 | [mapa-calor](mods/mapa-calor) (heat map) | A map of the project folders by count/size | `/mapa` |
-| [tema-ARCKHÉ](mods/tema-ARCKHÉ) (ARCKHÉ theme) | A footer with brand, project and time, for live streams | `/tema on` |
+| [tema-ARCKHÉ](https://linnoff88-dev.github.io/arckhe-mods/) (ARCKHÉ theme) | A footer with brand, project and time, for live streams | `/tema on` |
 | [bichinho](mods/bichinho) (little pet) | A little pet that "eats" the files you read (just for fun) | `/bichinho on` |
 
 Each folder has a README with the mod's commands, options and **honest limits**.

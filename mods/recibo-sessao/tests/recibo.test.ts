@@ -25,7 +25,7 @@ describe('recibo-sessao', () => {
     expect(r.text).toContain('editado  /work/velho.md')
   })
 
-  test('ferramenta que falhou nêo entra no recibo', async ($, on) => {
+  test('ferramenta que falhou não entra no recibo', async ($, on) => {
     mundoDe(on)
     on('tool.call', () => ({ isError: true as const, result: 'x', text: 'erro' }))
     await $.session.start(SESSAO)
@@ -44,6 +44,6 @@ describe('recibo-sessao', () => {
   })
 
   test('texto vazio é amigável', () => {
-    expect(textoDoRecibo([], 'Nesta sessêo')).toBe('Nesta sessêo: nenhum arquivo criado ou alterado.')
+    expect(textoDoRecibo([], 'Nesta sessão')).toBe('Nesta sessão: nenhum arquivo criado ou alterado.')
   })
 })

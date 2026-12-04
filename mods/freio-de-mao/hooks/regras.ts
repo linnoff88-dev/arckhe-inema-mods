@@ -1,4 +1,4 @@
-// Freio de mêo — lógica pura (sem $): acha comandos destrutivos num comando Bash,
+// Freio de mão — lógica pura (sem $): acha comandos destrutivos num comando Bash,
 // monta os comandos SEGUROS que medem o estrago, lê a saída deles e reescreve o
 // trecho do rm para "mandar para a lixeira". Testada direto.
 import { dividirTrechos, juntarTrechos, palavras, programa, resolver, semPrefixos } from './shell'
@@ -33,17 +33,17 @@ export type Perigo = {
   /** alvos como foram escritos (aspas preservadas) — para lixeira e backup */
   alvos: string[]
   medicao: Medicao
-  /** por que nêo dá para medir (quando medicao é undefined) */
+  /** por que não dá para medir (quando medicao é undefined) */
   semMedida?: string
   /** frase do que acontece */
   efeito: string
-  /** um cd/-C antes usou variável, ~ ou -: nêo sabemos em que pasta roda */
+  /** um cd/-C antes usou variável, ~ ou -: não sabemos em que pasta roda */
   pastaIncerta?: true
 }
 
 const PERIGOSOS_SH = /[`;|&<>]|\$\(/
 
-/** Gate de segurança: só montamos `sh -c` com alvos crus se nêo houver substituiçêo de comando nem redirecionamento. */
+/** Gate de segurança: só montamos `sh -c` com alvos crus se não houver substituição de comando nem redirecionamento. */
 export const seguroParaShell = (brutos: readonly string[]) => brutos.every(b => !PERIGOSOS_SH.test(b))
 
 /** Aspas simples de shell. */
@@ -120,7 +120,7 @@ export function analisar(comando: string, cwdSessao: string): Perigo[] {
         alvos: brutos,
         medicao: raiz || !seguroParaShell(brutos) ? undefined : { sh: scriptMedirAlvos(brutos, recursivo) },
         ...(raiz && { semMedida: `PERIGO: apaga "${raiz.valor}" inteiro` }),
-        efeito: 'apaga de vez (rm nêo usa lixeira)',
+        efeito: 'apaga de vez (rm não usa lixeira)',
       })
       return
     }
@@ -169,7 +169,7 @@ export function analisar(comando: string, cwdSessao: string): Perigo[] {
     }
 
     if (prog === 'mkfs' || prog.startsWith('mkfs.') || prog === 'wipefs') {
-      perigos.push({ ...base, tipo: 'disco', alvos: [], medicao: undefined, semMedida: 'formata o disco/partiçêo', efeito: 'apaga TUDO o que está no disco ou partiçêo' })
+      perigos.push({ ...base, tipo: 'disco', alvos: [], medicao: undefined, semMedida: 'formata o disco/partição', efeito: 'apaga TUDO o que está no disco ou partição' })
       return
     }
 
@@ -195,12 +195,12 @@ export function analisar(comando: string, cwdSessao: string): Perigo[] {
 
     if (progMin === 'remove-item' || progMin === 'ri' || progMin === 'del' || progMin === 'erase') {
       if (!args.some(a => /^-r(ecurse)?$/i.test(a.valor))) return
-      perigos.push({ ...base, tipo: 'powershell', alvos: [], medicao: undefined, semMedida: 'nêo sei medir comando do Windows', efeito: 'apaga a pasta e tudo dentro' })
+      perigos.push({ ...base, tipo: 'powershell', alvos: [], medicao: undefined, semMedida: 'não sei medir comando do Windows', efeito: 'apaga a pasta e tudo dentro' })
       return
     }
     if (progMin === 'rd' || progMin === 'rmdir.exe') {
       if (!args.some(a => /^\/s$/i.test(a.valor))) return
-      perigos.push({ ...base, tipo: 'powershell', alvos: [], medicao: undefined, semMedida: 'nêo sei medir comando do Windows', efeito: 'apaga a pasta e tudo dentro' })
+      perigos.push({ ...base, tipo: 'powershell', alvos: [], medicao: undefined, semMedida: 'não sei medir comando do Windows', efeito: 'apaga a pasta e tudo dentro' })
       return
     }
 
@@ -228,37 +228,37 @@ export function analisar(comando: string, cwdSessao: string): Perigo[] {
       const status = (extra: string[]): Medicao => ({ argv: ['git', ...globais, 'status', '--porcelain', ...extra] })
 
       if (sub === 'reset' && flags.includes('--hard')) {
-        perigos.push({ ...g, tipo: 'git-reset', medicao: status([]), efeito: 'descarta TODAS as mudanças nêo commitadas (arquivos rastreados)' })
+        perigos.push({ ...g, tipo: 'git-reset', medicao: status([]), efeito: 'descarta TODAS as mudanças não commitadas (arquivos rastreados)' })
       } else if (sub === 'checkout' && (args.slice(i + 1).some(a => a.valor === '--') || caminhos.includes('.'))) {
         const ps = args.slice(i + 1).some(a => a.valor === '--') ? caminhos : ['.']
-        perigos.push({ ...g, tipo: 'git-checkout', medicao: status(['--', ...ps]), efeito: 'descarta as mudanças nêo commitadas desses arquivos' })
+        perigos.push({ ...g, tipo: 'git-checkout', medicao: status(['--', ...ps]), efeito: 'descarta as mudanças não commitadas desses arquivos' })
       } else if (sub === 'restore' && caminhos.length > 0 && (!temLetra(flags, /S/, ['--staged']) || temLetra(flags, /W/, ['--worktree']))) {
-        perigos.push({ ...g, tipo: 'git-restore', medicao: status(['--', ...caminhos]), efeito: 'descarta as mudanças nêo commitadas desses arquivos' })
+        perigos.push({ ...g, tipo: 'git-restore', medicao: status(['--', ...caminhos]), efeito: 'descarta as mudanças não commitadas desses arquivos' })
       } else if (sub === 'clean' && temLetra(flags, /f/, ['--force'])) {
         const seco = flags
           .filter(f => f !== '--force' && f !== '-i' && f !== '--interactive')
           .map(f => (f.startsWith('--') ? f : '-' + f.slice(1).replace(/[fi]/g, '')))
           .filter(f => f !== '-')
-        perigos.push({ ...g, tipo: 'git-clean', medicao: { argv: ['git', ...globais, 'clean', '-n', ...seco, ...(caminhos.length ? ['--', ...caminhos] : [])] }, efeito: 'apaga arquivos nêo rastreados (que o git nunca guardou)' })
+        perigos.push({ ...g, tipo: 'git-clean', medicao: { argv: ['git', ...globais, 'clean', '-n', ...seco, ...(caminhos.length ? ['--', ...caminhos] : [])] }, efeito: 'apaga arquivos não rastreados (que o git nunca guardou)' })
       } else if (sub === 'push' && (flags.includes('--force') || temLetra(flags, /f/, []))) {
-        perigos.push({ ...g, tipo: 'git-push-force', medicao: undefined, semMedida: 'nêo dá para medir sem consultar o remoto', efeito: 'reescreve o histórico no remoto: commits que só existem lá podem sumir' })
+        perigos.push({ ...g, tipo: 'git-push-force', medicao: undefined, semMedida: 'não dá para medir sem consultar o remoto', efeito: 'reescreve o histórico no remoto: commits que só existem lá podem sumir' })
       } else if (sub === 'branch' && (flags.includes('-D') || (temLetra(flags, /d/, ['--delete']) && temLetra(flags, /f/, ['--force'])))) {
         const nome = caminhos[0] ?? ''
-        perigos.push({ ...g, tipo: 'git-branch-D', medicao: nome ? { argv: ['git', ...globais, 'log', '--oneline', nome, '--not', '--remotes'] } : undefined, efeito: `apaga a branch ${nome} mesmo com commits que nêo estêo em lugar nenhum` })
+        perigos.push({ ...g, tipo: 'git-branch-D', medicao: nome ? { argv: ['git', ...globais, 'log', '--oneline', nome, '--not', '--remotes'] } : undefined, efeito: `apaga a branch ${nome} mesmo com commits que não estão em lugar nenhum` })
       }
     }
   })
-  // Pasta incerta: medir na pasta errada daria "nada a perder" falso. Nêo mede, pergunta.
+  // Pasta incerta: medir na pasta errada daria "nada a perder" falso. Não mede, pergunta.
   return perigos.map(p =>
     p.pastaIncerta && p.tipo !== 'matar' && p.medicao !== undefined
-      ? { ...p, medicao: undefined, semMedida: 'Nêo sei em que pasta isso roda (cd com variável, ~ ou - antes): nêo medi, confira você.' }
+      ? { ...p, medicao: undefined, semMedida: 'Não sei em que pasta isso roda (cd com variável, ~ ou - antes): não medi, confira você.' }
       : p,
   )
 }
 
 export type Medida = { n: number; arquivos?: number; pastas?: number; bytes?: number; lista: string[] }
 
-/** Lê a saída de um script de mediçêo ("N 3", "F 10", "L item"...). */
+/** Lê a saída de um script de medição ("N 3", "F 10", "L item"...). */
 export function lerMedidaSh(saida: string): Medida {
   const m: Medida = { n: 0, lista: [] }
   for (const linha of saida.split('\n')) {
@@ -276,7 +276,7 @@ export function lerMedidaSh(saida: string): Medida {
 /** Lê a saída de um comando git/pgrep/fuser: uma linha por item. */
 export function lerMedidaLinhas(tipo: Tipo, saida: string): Medida {
   let linhas = saida.split('\n').map(l => l.trimEnd()).filter(l => l.trim() !== '')
-  if (tipo === 'git-reset') linhas = linhas.filter(l => !l.startsWith('??')) // reset --hard nêo mexe em nêo rastreados
+  if (tipo === 'git-reset') linhas = linhas.filter(l => !l.startsWith('??')) // reset --hard não mexe em não rastreados
   if (tipo === 'git-checkout' || tipo === 'git-restore') linhas = linhas.filter(l => !l.startsWith('??'))
   if (tipo === 'matar') linhas = linhas.filter(l => !/^\s*USER\s+PID/.test(l))
   if (tipo === 'git-clean') linhas = linhas.map(l => l.replace(/^Would remove /, ''))
@@ -313,28 +313,28 @@ export function resumoMedida(p: Perigo, m: Medida): string {
   if (p.tipo === 'find') return `Vai apagar: ${m.n} item(ns) que o find acha`
   if (p.tipo === 'matar') return `Vai encerrar: ${m.n} processo(s)`
   if (p.tipo === 'git-branch-D') return `Commits que só existem nessa branch: ${m.n}`
-  if (p.tipo === 'git-clean') return `Vai apagar: ${m.n} arquivo(s)/pasta(s) nêo rastreado(s)`
-  return `Mudanças nêo commitadas que se perdem: ${m.n} arquivo(s)`
+  if (p.tipo === 'git-clean') return `Vai apagar: ${m.n} arquivo(s)/pasta(s) não rastreado(s)`
+  return `Mudanças não commitadas que se perdem: ${m.n} arquivo(s)`
 }
 
-/** Nada a perder? Entêo nem pergunta (menos falso positivo). */
+/** Nada a perder? Então nem pergunta (menos falso positivo). */
 const absoluto = (bruto: string) => bruto.replace(/^['"]/, '').startsWith('/')
 
 /**
- * Nada a perder? Entêo nem pergunta (menos falso positivo). Só quando a mediçêo nêo
+ * Nada a perder? Então nem pergunta (menos falso positivo). Só quando a medição não
  * depende da pasta: alvos absolutos (rm/find/truncate) ou processos (matar). O shell do
- * Bash guarda o cd de comandos anteriores, entêo alvo relativo medido como "nêo existe"
+ * Bash guarda o cd de comandos anteriores, então alvo relativo medido como "não existe"
  * pode existir na pasta onde o shell está — nesse caso pergunta. Git sempre pergunta.
  */
 export const nadaAPerder = (p: Perigo, m: Medida) =>
   m.n === 0 &&
   (p.tipo === 'matar' || ((p.tipo === 'rm' || p.tipo === 'find' || p.tipo === 'truncate') && p.alvos.length > 0 && p.alvos.every(absoluto)))
 
-/** Aviso quando a mediçêo deu zero mas mesmo assim vamos perguntar. */
+/** Aviso quando a medição deu zero mas mesmo assim vamos perguntar. */
 export const avisoZero = (p: Perigo) =>
   p.tipo.startsWith('git-')
     ? `Nada a perder em ${p.cwd} — confira se o shell está mesmo nesse repositório.`
-    : `Nêo achei os alvos em ${p.cwd}; se o shell estiver em outra pasta, pode apagar coisas lá.`
+    : `Não achei os alvos em ${p.cwd}; se o shell estiver em outra pasta, pode apagar coisas lá.`
 
 export const podeLixeira = (p: Perigo) => p.tipo === 'rm' && !p.sudo && p.alvos.length > 0 && seguroParaShell(p.alvos)
 export const podeBackup = (p: Perigo) =>

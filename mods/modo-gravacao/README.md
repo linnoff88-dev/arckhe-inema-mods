@@ -2,14 +2,14 @@
 
 Para gravar vídeo ou fazer live com o Claude Code sem mostrar dado sensível na tela.
 
-Com o modo ligado, as mensagens do transcript sêo **desenhadas** com os dados sensíveis
+Com o modo ligado, as mensagens do transcript são **desenhadas** com os dados sensíveis
 trocados por marcadores, e uma faixa vermelha fica acima do prompt:
 
 ```
  GRAVANDO — dados sensíveis mascarados na tela
 ```
 
-> **Importante: isto REDUZ o risco, nêo GARANTE nada.** Revise o vídeo antes de publicar.
+> **Importante: isto REDUZ o risco, não GARANTE nada.** Revise o vídeo antes de publicar.
 
 ## Como usar
 
@@ -34,7 +34,7 @@ Começa **desligado**.
 | IP (v4) | `192.168.1.10` | `[ip]` (127.x e 0.0.0.0 ficam) |
 | Telefone BR | `(11) 98765-4321`, `+55 11 98765-4321`, `98765-4321` | `[telefone]` |
 | CPF / CNPJ | `123.456.789-09`, `12.345.678/0001-95` | `[cpf]` / `[cnpj]` |
-| 11 ou 14 dígitos seguidos | CPF/CNPJ/celular sem pontuaçêo | `[número oculto]` |
+| 11 ou 14 dígitos seguidos | CPF/CNPJ/celular sem pontuação | `[número oculto]` |
 | Dinheiro | `R$ 1.234,56`, `US$ 12`, `$12`, `$1.50` | `R$ ***`, `US$ ***`, `$***` |
 | Pasta do usuário | `/home/nei/…`, `/Users/nei/…`, `C:\Users\nei\…` | `~/…` |
 
@@ -47,26 +47,26 @@ Só o **desenho** muda. O que o modelo lê e o que fica salvo na conversa contin
 ## Opções (`/config`)
 
 - **extras** — termos a mais, separados por vírgula. Ex.: `meu-servidor, ACME Ltda, /cliente-\d+/i`.
-  Texto comum é mascarado sem diferença de maiúsculas; entre barras é expressêo regular.
-  Expressêo inválida é tratada como texto comum. Nêo dá para usar vírgula dentro da
-  expressêo (use `\x2C`).
+  Texto comum é mascarado sem diferença de maiúsculas; entre barras é expressão regular.
+  Expressão inválida é tratada como texto comum. Não dá para usar vírgula dentro da
+  expressão (use `\x2C`).
 
 ## O que NêO é coberto (leia antes de gravar)
 
-- **Statusline feita por script** (ex.: `usuario@maquina:pasta`) — o mod nêo desenha ela.
+- **Statusline feita por script** (ex.: `usuario@maquina:pasta`) — o mod não desenha ela.
 - **O que você está digitando** no prompt antes de enviar.
 - **Título da janela/aba** do terminal, **scrollback** do terminal (o que rolou para cima
   antes de ligar pode estar no histórico do terminal) e a tela fora do Claude Code.
 - Painéis, avisos (toasts) e faixas de **outros plugins**; dicas abaixo do prompt; diálogos
-  de pergunta (AskUserQuestion); diálogos de permissêo; o spinner.
-- Mensagens de **outro agente / teammate / outra sessêo** com mais de um bloco ou com linha
+  de pergunta (AskUserQuestion); diálogos de permissão; o spinner.
+- Mensagens de **outro agente / teammate / outra sessão** com mais de um bloco ou com linha
   de resumo: o Claude Code ignora a reescrita e desenha o original, **sem máscara**.
-- Resultado de ferramenta cuja versêo mascarada nêo passe na checagem do engine aparece
-  em branco (buraco visível, nêo vazamento).
-- **Imagens** e diffs desenhados pelo próprio engine quando ele nêo usa as props.
-- Formatos que as regras nêo conhecem: IPv6, telefone de outros países, tokens com prefixo
+- Resultado de ferramenta cuja versão mascarada não passe na checagem do engine aparece
+  em branco (buraco visível, não vazamento).
+- **Imagens** e diffs desenhados pelo próprio engine quando ele não usa as props.
+- Formatos que as regras não conhecem: IPv6, telefone de outros países, tokens com prefixo
   novo, senha sem nome (`abc123` solto), dado sensível escrito por extenso.
-- Se uma regra falhar, a mensagem aparece como `[oculto pelo modo gravaçêo]` em vez do texto.
+- Se uma regra falhar, a mensagem aparece como `[oculto pelo modo gravação]` em vez do texto.
 
 Excessos conhecidos (preferimos esconder demais): `type Token = string` vira
 `type Token = [oculto]`; `git@github.com` vira `[e-mail]`.
@@ -74,5 +74,5 @@ Excessos conhecidos (preferimos esconder demais): `type Token = string` vira
 ## Limites técnicos
 
 - Testado com o kit de testes do Claude Code 2.1.289 (terminal e desktop). O desenho real
-  do engine embrulhado só é visto numa sessêo de verdade.
+  do engine embrulhado só é visto numa sessão de verdade.
 - Ao ligar, o que já está na tela é redesenhado; confira rolando o transcript.

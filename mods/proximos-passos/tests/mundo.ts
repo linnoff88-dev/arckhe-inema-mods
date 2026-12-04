@@ -1,7 +1,7 @@
 // Mundo em memória por baixo do mod: arquivos, comandos, painéis, toasts, processos.
-// Cópia deste arquivo vai em cada mod (um mod nêo importa nada de fora da própria pasta).
-// Base: mods/recibo-sessao/tests/mundo.ts, com mais mocks (uso da sessêo, mensagens,
-// compactar, lista/execuçêo de comandos do engine, relógio e store em memória).
+// Cópia deste arquivo vai em cada mod (um mod não importa nada de fora da própria pasta).
+// Base: mods/recibo-sessao/tests/mundo.ts, com mais mocks (uso da sessão, mensagens,
+// compactar, lista/execução de comandos do engine, relógio e store em memória).
 import type { On, RenderInput, SessionUsage } from 'claude-code'
 import { mock } from 'claude-code/testing'
 import type { MockClock } from 'claude-code/testing'
@@ -66,7 +66,7 @@ export const PAINEL = (id: string): RenderInput<'Pane'> => ({
   },
 })
 
-/** Uso da sessêo com o contexto em `percent`% de uma janela de 200 mil tokens. */
+/** Uso da sessão com o contexto em `percent`% de uma janela de 200 mil tokens. */
 export const usoCom = (percent: number, extra: Partial<SessionUsage> = {}): SessionUsage => ({
   startedAt: 0,
   context: { window: 200_000, tokens: percent * 2_000, percent },

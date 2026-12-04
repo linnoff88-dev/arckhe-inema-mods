@@ -1,5 +1,5 @@
 // Mundo em memória por baixo do mod: arquivos, comandos, painéis, toasts, processos.
-// Cópia deste arquivo vai em cada mod (um mod nêo importa nada de fora da própria pasta).
+// Cópia deste arquivo vai em cada mod (um mod não importa nada de fora da própria pasta).
 import type { On } from 'claude-code'
 import { mock } from 'claude-code/testing'
 

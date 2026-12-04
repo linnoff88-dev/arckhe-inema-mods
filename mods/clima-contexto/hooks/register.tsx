@@ -23,7 +23,7 @@ const BARRAS = '▁▂▃▄▅▆▇█'
 
 export type Clima = { simbolo: string; palavra: string; cor: string }
 
-/** "50,70,85" -> [50, 70, 85]; qualquer coisa estranha volta ao padrêo. */
+/** "50,70,85" -> [50, 70, 85]; qualquer coisa estranha volta ao padrão. */
 export const lerLimiares = (texto: unknown): [number, number, number] => {
   const nums = String(texto ?? '')
     .split(/[,;\s]+/)
@@ -106,8 +106,8 @@ async function compactar($: EngineInterface) {
   try {
     await $.session.compact({})
   } catch {
-    // Fora de hora (turno rodando) ou sem o noun: tenta o comando, que espera a sessêo ficar livre.
-    await $.command.run({ command: 'compact' }).catch(() => $.ui.toast('Nêo consegui compactar agora. Tente /compact.'))
+    // Fora de hora (turno rodando) ou sem o noun: tenta o comando, que espera a sessão ficar livre.
+    await $.command.run({ command: 'compact' }).catch(() => $.ui.toast('Não consegui compactar agora. Tente /compact.'))
   }
 }
 
@@ -139,7 +139,7 @@ async function absorver(
   }
   if (await read($, handoffFeito)) return
   await update($, handoffFeito, () => true)
-  // Fora do hook: $.command.run espera a sessêo ficar livre.
+  // Fora do hook: $.command.run espera a sessão ficar livre.
   $.clock.after(0, () => void rodarHandoff($, true))
 }
 
@@ -153,7 +153,7 @@ export const register: Register = (on, options) => {
     // Cada comando por conta própria: se o nome já existir (skill do usuário), o outro continua.
     await $.command
       .register({ name: 'contexto', description: 'Liga/desliga a faixa do clima do contexto' })
-      .catch(() => $.ui.toast('clima-contexto: /contexto já existe aqui; use o botêo [esconder] da faixa'))
+      .catch(() => $.ui.toast('clima-contexto: /contexto já existe aqui; use o botão [esconder] da faixa'))
     await $.command
       .register({ name: 'handoff-agora', description: 'Roda o /session-handoff agora e deixa /clear escrito no prompt' })
       .catch(() => undefined)

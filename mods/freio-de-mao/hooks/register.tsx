@@ -1,8 +1,8 @@
 // freio-de-mao — antes de um comando Bash que apaga ou descarta, mede o estrago
-// SEM apagar (quantos arquivos, pastas, tamanho, mudanças nêo commitadas) e pergunta:
+// SEM apagar (quantos arquivos, pastas, tamanho, mudanças não commitadas) e pergunta:
 // Prosseguir / Mandar para a lixeira / Fazer backup e prosseguir / Cancelar.
 // Também confere a conta do git (user.email x dono do remoto) se "contas_git" estiver preenchido.
-// /freio mostra o que foi parado nesta sessêo.
+// /freio mostra o que foi parado nesta sessão.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
@@ -48,18 +48,18 @@ async function medir($: EngineInterface, p: Perigo): Promise<Medida | undefined>
   }
   const r = await $.process.run(m.argv, { cwd: p.cwd, timeoutMs: 10_000 }).catch(() => undefined)
   if (!r) return undefined
-  if (m.argv[0] === 'git' && r.exitCode !== 0) return undefined // nêo é repositório, branch nêo existe...
+  if (m.argv[0] === 'git' && r.exitCode !== 0) return undefined // não é repositório, branch não existe...
   return lerMedidaLinhas(p.tipo, m.listaDoErro ? r.stderr : r.stdout)
 }
 
 /** Monta o texto da pergunta: comando, efeito, resumo e no máximo 15 linhas de lista. */
 function textoDoPerigo(itens: readonly { p: Perigo; m: Medida | undefined }[]) {
-  const linhas: string[] = ['Freio de mêo: este comando apaga ou descarta coisas.']
+  const linhas: string[] = ['Freio de mão: este comando apaga ou descarta coisas.']
   let orcamento = MAX_LISTA
   for (const { p, m } of itens) {
     linhas.push('', `> ${curto(p.texto)}`, `  ${p.efeito}${p.sudo ? ' (com sudo)' : ''}.`)
     if (!m) {
-      linhas.push(`  ${p.semMedida ?? 'Nêo consegui medir o estrago antes (confira você).'}`)
+      linhas.push(`  ${p.semMedida ?? 'Não consegui medir o estrago antes (confira você).'}`)
       continue
     }
     linhas.push(`  ${resumoMedida(p, m)}`)
@@ -82,7 +82,7 @@ async function registrar($: EngineInterface, comando: string, decisao: string, r
   await update($, paradas, l => [...l, { hora, comando: curto(comando, 120), decisao, resumo }].slice(-100))
 }
 
-/** Lista do que copiar no backup, por perigo; undefined = nêo dá para fazer backup. */
+/** Lista do que copiar no backup, por perigo; undefined = não dá para fazer backup. */
 function planoDeBackup(p: Perigo, m: Medida | undefined): { brutos: string[]; raizGit: boolean } | undefined {
   if (!podeBackup(p)) return undefined
   if (p.tipo === 'rm' || p.tipo === 'find' || p.tipo === 'truncate') return { brutos: p.alvos, raizGit: false }
@@ -146,9 +146,9 @@ async function conferirConta($: EngineInterface, comando: string, cwd: string, c
 }
 
 export const textoFreio = (lista: readonly Parada[], agora: number) => {
-  if (lista.length === 0) return 'Freio de mêo: nada parado nesta sessêo.'
+  if (lista.length === 0) return 'Freio de mão: nada parado nesta sessão.'
   return [
-    `Freio de mêo: ${lista.length} parada(s) nesta sessêo.`,
+    `Freio de mão: ${lista.length} parada(s) nesta sessão.`,
     ...lista.slice(-15).map(p => {
       const min = Math.max(0, Math.floor((agora - p.hora) / 60_000))
       return `  - há ${min} min · ${p.decisao} · ${p.comando}\n      ${curto(p.resumo, 140)}`
@@ -163,7 +163,7 @@ export const register: Register = (on, options) => {
   }
 
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'freio', description: 'Freio de mêo: o que foi parado nesta sessêo' })
+    await $.command.register({ name: 'freio', description: 'Freio de mão: o que foi parado nesta sessão' })
     return next(e)
   })
 
@@ -179,7 +179,7 @@ export const register: Register = (on, options) => {
     const medidos: { p: Perigo; m: Medida | undefined }[] = []
     for (const p of perigos) medidos.push({ p, m: await medir($, p) })
     const relevantes = medidos.filter(({ p, m }) => !(m && nadaAPerder(p, m)))
-    if (relevantes.length === 0) return next(e) // nada a perder (alvo nêo existe, árvore limpa...)
+    if (relevantes.length === 0) return next(e) // nada a perder (alvo não existe, árvore limpa...)
 
     const lixeira = relevantes.every(({ p }) => podeLixeira(p))
     const planos = relevantes.map(({ p, m }) => {
@@ -197,8 +197,8 @@ export const register: Register = (on, options) => {
       if (cfg.semTela === 'permitir') return next(e)
       return {
         deny:
-          `freio-de-mao: comando destrutivo barrado (nêo há ninguém na tela para confirmar). Ele faria: ${resumo}. ` +
-          'Nêo tente apagar por outro caminho: explique ao usuário o que quer apagar e por quê, e deixe ele decidir.',
+          `freio-de-mao: comando destrutivo barrado (não há ninguém na tela para confirmar). Ele faria: ${resumo}. ` +
+          'Não tente apagar por outro caminho: explique ao usuário o que quer apagar e por quê, e deixe ele decidir.',
       }
     }
     await registrar($, e.command, resposta, resumo)
@@ -219,15 +219,15 @@ export const register: Register = (on, options) => {
       const r = await fazerBackup($, planos.filter(x => x !== undefined), marca)
       if ('erro' in r) {
         $.ui.toast(`Backup falhou — o comando NêO rodou. (${r.erro})`, { timeoutMs: 10_000 })
-        return { deny: `freio-de-mao: o backup antes do comando falhou (${r.erro}), entêo o comando nêo rodou. Avise o usuário.` }
+        return { deny: `freio-de-mao: o backup antes do comando falhou (${r.erro}), então o comando não rodou. Avise o usuário.` }
       }
       $.ui.toast(`Backup feito em ${r.pasta}`, { timeoutMs: 10_000 })
       return next(e)
     }
 
-    // Cancelar ou texto livre: nêo roda.
+    // Cancelar ou texto livre: não roda.
     return {
-      deny: `freio-de-mao: o usuário cancelou. O comando faria: ${resumo}. Nêo tente apagar por outro caminho; pergunte ao usuário como seguir.`,
+      deny: `freio-de-mao: o usuário cancelou. O comando faria: ${resumo}. Não tente apagar por outro caminho; pergunte ao usuário como seguir.`,
     }
   })
 

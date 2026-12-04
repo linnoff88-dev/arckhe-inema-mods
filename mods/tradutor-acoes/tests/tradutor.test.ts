@@ -108,7 +108,7 @@ describe('tradutor-acoes: na tela', () => {
     await ui.unmount()
   })
 
-  test('grupo dobrado ganha resumo; aberto nêo (cada linha já se traduz)', async ($, on) => {
+  test('grupo dobrado ganha resumo; aberto não (cada linha já se traduz)', async ($, on) => {
     mundoDe(on)
     await $.session.start(SESSAO)
     for (const surface of SUPERFICIES) {
@@ -121,7 +121,7 @@ describe('tradutor-acoes: na tela', () => {
     await ui.unmount()
   })
 
-  test('/tradutor off desliga e fica guardado; padrêo é ligado', async ($, on) => {
+  test('/tradutor off desliga e fica guardado; padrão é ligado', async ($, on) => {
     mundoDe(on)
     await $.session.start(SESSAO)
     expect((await $.command.run(comando('tradutor'))).text).toContain('Tradutor ligado')

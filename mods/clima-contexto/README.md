@@ -1,6 +1,6 @@
 # clima-contexto
 
-Uma faixa acima do prompt que mostra o "tempo" do contexto da conversa, para você saber a hora de compactar ou passar a sessêo adiante (handoff) antes que fique pesada.
+Uma faixa acima do prompt que mostra o "tempo" do contexto da conversa, para você saber a hora de compactar ou passar a sessão adiante (handoff) antes que fique pesada.
 
 ```
 ● chuva 72% usado ▄▆ último turno +64,0 mil 5h 20% · sem 80%! US$ 3,50 equivalente em API
@@ -11,12 +11,12 @@ cache ~50 min (estimado) [ compactar ] [ handoff ] [ esconder ]
 
 | Parte | O que é |
 |---|---|
-| `○ limpo` / `◐ nublado` / `● chuva` / `▲ tempestade` | Faixa do uso do contexto. Padrêo: abaixo de 50%, 50–69%, 70–84%, 85% ou mais. Cores: amarelo, ciano, azul, magenta. |
+| `○ limpo` / `◐ nublado` / `● chuva` / `▲ tempestade` | Faixa do uso do contexto. Padrão: abaixo de 50%, 50–69%, 70–84%, 85% ou mais. Cores: amarelo, ciano, azul, magenta. |
 | `72% usado` | Quanto da janela de contexto já está ocupado. |
 | `▁▂▃▄▅▆▇█` | Minigráfico do contexto no fim de cada um dos últimos 12 turnos. |
 | `último turno +64,0 mil` | Quanto o contexto cresceu no último turno, em tokens. |
 | `5h 20% · sem 80%!` | Limites da assinatura (janela de 5 horas e semanal). `!` a partir de 80%. Só aparece em conta de assinatura. |
-| `US$ ... equivalente em API` | Quanto a sessêo custaria se fosse paga por API. Na assinatura você nêo paga isso: é só uma referência. |
+| `US$ ... equivalente em API` | Quanto a sessão custaria se fosse paga por API. Na assinatura você não paga isso: é só uma referência. |
 | `cache ~N min (estimado)` | **Estimativa**: minutos que faltam até o cache de prompt provavelmente expirar, contando do fim do último turno. |
 
 Na primeira vez que o uso passa de cada limiar aparece um aviso (toast). Se você compactar e o uso subir de novo, avisa de novo.
@@ -24,7 +24,7 @@ Na primeira vez que o uso passa de cada limiar aparece um aviso (toast). Se voc�
 ## Botões
 
 - **[compactar]**: compacta a conversa (o mesmo que `/compact`).
-- **[handoff]**: roda `/session-handoff` se esse comando existir; se nêo existir, escreve `/session-handoff` no prompt para você conferir e apertar Enter.
+- **[handoff]**: roda `/session-handoff` se esse comando existir; se não existir, escreve `/session-handoff` no prompt para você conferir e apertar Enter.
 - **[esconder]**: some com a faixa até você digitar `/contexto`.
 
 ## Comandos
@@ -34,7 +34,7 @@ Na primeira vez que o uso passa de cada limiar aparece um aviso (toast). Se voc�
 
 ## Opções (`/config`)
 
-| Opçêo | Padrêo | Para que serve |
+| Opção | Padrão | Para que serve |
 |---|---|---|
 | Limiares do clima (%) | `50,70,85` | Onde começam nublado, chuva e tempestade. |
 | Validade estimada do cache (minutos) | `60` | Base da estimativa do cache. |
@@ -43,9 +43,9 @@ Na primeira vez que o uso passa de cada limiar aparece um aviso (toast). Se voc�
 
 ## Limites (honestos)
 
-- O **relógio do cache é estimado**: o Claude Code nêo informa quando o cache expira de verdade. A conta é "minutos desde o último turno" contra o valor configurado.
-- O **custo é o equivalente em API** (`/cost`), nêo o que você paga na assinatura.
+- O **relógio do cache é estimado**: o Claude Code não informa quando o cache expira de verdade. A conta é "minutos desde o último turno" contra o valor configurado.
+- O **custo é o equivalente em API** (`/cost`), não o que você paga na assinatura.
 - Os limites 5h/semana só aparecem depois da primeira resposta e só em conta de assinatura.
 - O handoff automático depende de existir o comando/skill `session-handoff`; sem ele, só escreve o comando no prompt.
-- A faixa se atualiza sozinha a cada minuto (para o cache). Depois de recarregar o mod no meio da sessêo, essa atualizaçêo volta só na próxima sessêo; a faixa continua atualizando a cada turno.
+- A faixa se atualiza sozinha a cada minuto (para o cache). Depois de recarregar o mod no meio da sessão, essa atualização volta só na próxima sessão; a faixa continua atualizando a cada turno.
 - Outros mods que também desenham acima do prompt (ex.: `proximos-passos`) aparecem juntos, um embaixo do outro.

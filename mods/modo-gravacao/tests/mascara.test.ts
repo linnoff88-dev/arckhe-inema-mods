@@ -45,10 +45,10 @@ const POSITIVOS: [string, string, string][] = [
   ['-----BEGIN OPENSSH PRIVATE KEY-----\nAAAAB3Nza\n-----END OPENSSH PRIVATE KEY-----', 'AAAAB3Nza', '[chave privada oculta]'],
 ]
 
-// Coisas comuns em sessêo de programaçêo que NêO podem virar máscara.
+// Coisas comuns em sessão de programação que NêO podem virar máscara.
 const NEGATIVOS = [
-  'versêo v1.2.3 do pacote',
-  'versêo 2.1.289',
+  'versão v1.2.3 do pacote',
+  'versão 2.1.289',
   'data 2026-10-05 às 15:57',
   'hora 15:57:00',
   'cor #FFB000 e #fff',
@@ -65,7 +65,7 @@ const NEGATIVOS = [
   'string sk-curta',
   'tamanho 1.234 linhas',
   'IP inválido 999.1.1.1',
-  'versêo 1.2.3.4.5',
+  'versão 1.2.3.4.5',
   '"keyboard": "abnt2"',
 ]
 
@@ -81,7 +81,7 @@ describe('mascarar: positivos', () => {
 
 describe('mascarar: negativos', () => {
   for (const entrada of NEGATIVOS) {
-    test(`nêo mexe: ${entrada}`, () => {
+    test(`não mexe: ${entrada}`, () => {
       expect(mascarar(entrada)).toBe(entrada)
     })
   }
@@ -93,7 +93,7 @@ describe('mascarar: casos gerais', () => {
     expect(s).toBe('[e-mail] em [ip] pagou R$ ***')
   })
 
-  test('texto vazio e nêo-string passam', () => {
+  test('texto vazio e não-string passam', () => {
     expect(mascarar('')).toBe('')
     expect(mascarar(undefined as unknown as string)).toBe(undefined as unknown as string)
   })

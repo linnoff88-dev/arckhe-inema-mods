@@ -1,6 +1,6 @@
 // Leitura simples de linha de comando de shell (sem $): divide em trechos por
 // && || ; | & e quebra de linha, respeitando aspas e $( ); depois em palavras.
-// Nêo é um parser de shell completo — é o suficiente para achar comandos perigosos.
+// Não é um parser de shell completo — é o suficiente para achar comandos perigosos.
 
 export type Trecho = { texto: string; sep: string }
 export type Palavra = { bruto: string; valor: string }
@@ -114,7 +114,7 @@ export function palavras(texto: string): Palavra[] {
   return lista
 }
 
-/** Tira prefixos que nêo mudam o comando: VAR=x, sudo, env, nohup, time, command, exec. */
+/** Tira prefixos que não mudam o comando: VAR=x, sudo, env, nohup, time, command, exec. */
 export function semPrefixos(lista: readonly Palavra[]): { args: Palavra[]; sudo: boolean } {
   let i = 0
   let sudo = false

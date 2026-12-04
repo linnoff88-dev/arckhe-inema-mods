@@ -4,7 +4,7 @@
 
 `/mapa` percorre as pastas do projeto e mostra uma linha por pasta de primeiro nível, com uma barra proporcional e uma cor pela intensidade (vermelho = a maior, depois amarelo, verde e ciano). Arquivos soltos na raiz aparecem como "(arquivos soltos na raiz)".
 
-O mod **só lê a lista de arquivos** (nome e tamanho). Nêo abre o conteúdo de nada.
+O mod **só lê a lista de arquivos** (nome e tamanho). Não abre o conteúdo de nada.
 
 ## Comandos
 
@@ -19,14 +19,14 @@ No painel: **[ver por tamanho / ver por arquivos]** (tecla `t`) e **[ler de novo
 
 ## Opções (`/config`)
 
-- **Pastas ignoradas**: padrêo `.git,node_modules,.next,dist,build,venv,.venv,__pycache__`.
-- **Profundidade máxima**: padrêo 3 níveis.
-- **Máximo de arquivos lidos**: padrêo 5000. Passou disso, o mapa para e avisa que os números estêo incompletos.
+- **Pastas ignoradas**: padrão `.git,node_modules,.next,dist,build,venv,.venv,__pycache__`.
+- **Profundidade máxima**: padrão 3 níveis.
+- **Máximo de arquivos lidos**: padrão 5000. Passou disso, o mapa para e avisa que os números estão incompletos.
 
 ## Limites (honestos)
 
-- Arquivos mais fundos que a profundidade máxima **nêo entram na conta** (a pasta aparece, mas pode parecer menor do que é). Aumente a profundidade se precisar.
-- Atalhos (links simbólicos) sêo pulados, para nêo contar a mesma coisa duas vezes nem entrar em laço.
+- Arquivos mais fundos que a profundidade máxima **não entram na conta** (a pasta aparece, mas pode parecer menor do que é). Aumente a profundidade se precisar.
+- Atalhos (links simbólicos) são pulados, para não contar a mesma coisa duas vezes nem entrar em laço.
 - A barra é feita com caracteres `█`/`░` e cores do texto, para funcionar igual no terminal e no app desktop.
 - Projeto muito grande pode levar alguns segundos na primeira leitura.
 

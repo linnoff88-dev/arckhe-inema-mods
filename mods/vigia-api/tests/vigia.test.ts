@@ -13,7 +13,7 @@ describe('vigia-api', () => {
     expect(mundo.comandos).toEqual(['vigia'])
   })
 
-  test('ferramenta grátis e comando comum nêo perguntam', async ($, on) => {
+  test('ferramenta grátis e comando comum não perguntam', async ($, on) => {
     const mundo = mundoDe(on)
     let rodou = 0
     on('tool.call', () => (rodou++, { result: 'ok', text: 'ok' }))
@@ -40,14 +40,14 @@ describe('vigia-api', () => {
     expect(rodou).toBe(1)
   })
 
-  test('"por 1 hora" vale para o padrêo até expirar', async ($, on) => {
+  test('"por 1 hora" vale para o padrão até expirar', async ($, on) => {
     const mundo = mundoDe(on, {}, 1_000_000)
     mundo.respostas.push('Autorizar por 1 hora')
     let rodou = 0
     on('tool.call', () => (rodou++, { result: 'ok', text: 'ok' }))
     await $.session.start(SESSAO)
     await $.tool.call(mcp('mcp__klingai__text_to_video'))
-    await $.tool.call(mcp('mcp__klingai__image_to_video')) // mesmo padrêo mcp__klingai__*
+    await $.tool.call(mcp('mcp__klingai__image_to_video')) // mesmo padrão mcp__klingai__*
     expect(mundo.perguntas.length).toBe(1)
     expect(rodou).toBe(2)
 
@@ -59,16 +59,16 @@ describe('vigia-api', () => {
     const r = await $.tool.call(mcp('mcp__klingai__text_to_video')) // sem resposta = sem tela
     expect(r.deny).toBeDefined()
     expect(mundo.perguntas.length).toBe(2)
-    expect((await $.command.run(comando('vigia'))).text).toContain('nenhuma autorizaçêo ativa')
+    expect((await $.command.run(comando('vigia'))).text).toContain('nenhuma autorização ativa')
   })
 
-  test('Bash pago sem tela: nega pedindo autorizaçêo ao usuário', async ($, on) => {
+  test('Bash pago sem tela: nega pedindo autorização ao usuário', async ($, on) => {
     const mundo = mundoDe(on)
     let rodou = 0
     on('tool.call', () => (rodou++, { result: 'ok', text: 'ok' }))
     await $.session.start(SESSAO)
     const r = await $.tool.call(bash('curl https://openrouter.ai/api/v1/chat -d @x.json'))
-    expect(r.deny).toContain('peça autorizaçêo ao usuário')
+    expect(r.deny).toContain('peça autorização ao usuário')
     expect(r.deny).toContain('/vigia autorizar openrouter')
     expect(rodou).toBe(0)
     expect(mundo.perguntas[0]).toBe('Isso usa serviço pago (openrouter). Autoriza agora?')
@@ -82,8 +82,8 @@ describe('vigia-api', () => {
     const r = await $.tool.call(bash('python3 transcreve.py --groq'))
     expect(r.deny).toBeUndefined()
     expect(mundo.perguntas).toEqual([])
-    expect((await $.command.run(comando('vigia', 'limpar'))).text).toContain('1 autorizaçêo(ões) apagada(s)')
-    expect((await $.command.run(comando('vigia', 'autorizar xyz'))).text).toContain('nêo está nas listas')
+    expect((await $.command.run(comando('vigia', 'limpar'))).text).toContain('1 autorização(ões) apagada(s)')
+    expect((await $.command.run(comando('vigia', 'autorizar xyz'))).text).toContain('não está nas listas')
   })
 
   test('listas vazias no /config: nada é vigiado', { options: { ferramentas_pagas: [], comandos_pagos: [] } }, async ($, on) => {

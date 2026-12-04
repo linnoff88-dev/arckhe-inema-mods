@@ -1,6 +1,6 @@
 // faixa-publicacao — depois de um "git push" que deu certo, mostra para onde foi
 // e lembra que o deploy (Vercel/GitHub Pages) é automático. Se "remotos_permitidos"
-// estiver preenchido e o remoto nêo estiver lá, mostra um alerta.
+// estiver preenchido e o remoto não estiver lá, mostra um alerta.
 import type { EngineInterface, Register } from 'claude-code'
 
 import { acharPush, permitido, urlCurta } from './regras'
@@ -25,10 +25,10 @@ async function avisar($: EngineInterface, push: Push, permitidos: readonly strin
   }
   const url = /[:/]/.test(remoto) ? remoto : await git($, push.cwd, ['remote', 'get-url', remoto])
   const onde = `${remoto}/${branch || '?'}${url && url !== remoto ? ` (${urlCurta(url)})` : ''}`
-  $.ui.toast(`Push feito em ${onde}. O deploy é automático (Vercel/Pages) — nêo precisa fazer mais nada.`, { timeoutMs: 8_000 })
+  $.ui.toast(`Push feito em ${onde}. O deploy é automático (Vercel/Pages) — não precisa fazer mais nada.`, { timeoutMs: 8_000 })
   if (!permitido(permitidos, remoto, url)) {
     $.ui.toast(
-      `ATENÇêO: ${urlCurta(url || remoto)} nêo está em "remotos permitidos" (/config). Confira se o push era para esse destino.`,
+      `ATENÇêO: ${urlCurta(url || remoto)} não está em "remotos permitidos" (/config). Confira se o push era para esse destino.`,
       { timeoutMs: 15_000 },
     )
   }

@@ -36,7 +36,7 @@ describe('mapa-calor', () => {
     expect(mundo.listados.some(p => p.includes('node_modules'))).toBe(false)
   })
 
-  test('respeita a profundidade 3: arquivo no 5º nível nêo conta, mas a pasta aparece', async ($, on) => {
+  test('respeita a profundidade 3: arquivo no 5º nível não conta, mas a pasta aparece', async ($, on) => {
     const mundo = mundoDe(on, PROJETO)
     await $.session.start(SESSAO)
     const r = await $.command.run(comando('mapa'))
@@ -81,7 +81,7 @@ describe('mapa-calor', () => {
     expect(ordenar(l, 'bytes')[0]?.pasta).toBe('a')
   })
 
-  test('painel desenha no terminal e no desktop e o botêo alterna o modo', async ($, on) => {
+  test('painel desenha no terminal e no desktop e o botão alterna o modo', async ($, on) => {
     mundoDe(on, PROJETO)
     await $.session.start(SESSAO)
     await $.command.run(comando('mapa'))

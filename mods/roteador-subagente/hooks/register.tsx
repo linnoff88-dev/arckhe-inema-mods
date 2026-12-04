@@ -1,5 +1,5 @@
 // roteador-subagente — cada subagente no modelo certo.
-// /router on      -> segue o mapa do /config (padrêo Explore=haiku, general-purpose=sonnet)
+// /router on      -> segue o mapa do /config (padrão Explore=haiku, general-purpose=sonnet)
 // /router sonnet  -> força todos os subagentes no sonnet (idem haiku, opus)
 // /router off     -> desliga; /router status -> como está e quantos tokens rodaram roteados.
 // Nunca troca um modelo pedido explicitamente na chamada do Agent, nem fork/teammate.
@@ -58,15 +58,15 @@ export const textoDoStatus = (
   const linhas = [`Roteador: ${regra}.`]
   const modelos = Object.entries(porModelo)
   if (quantos === 0 || modelos.length === 0) {
-    linhas.push('Nesta sessêo nenhum subagente foi roteado ainda.')
+    linhas.push('Nesta sessão nenhum subagente foi roteado ainda.')
   } else {
     const menores = modelos.filter(([mo]) => MENORES.some(x => mo.includes(x))).reduce((s, [, n]) => s + n, 0)
-    linhas.push(`Nesta sessêo: ${quantos} subagente(s) roteado(s).`)
+    linhas.push(`Nesta sessão: ${quantos} subagente(s) roteado(s).`)
     linhas.push(`Tokens rodados em modelo menor (haiku/sonnet): ${mil(menores)}.`)
     linhas.push(
       `Por modelo: ${modelos.map(([mo, n]) => `${mo} ${mil(n)} (saída ${mil(saidaPorModelo[mo] ?? 0)})`).join(' · ')}.`,
     )
-    linhas.push('Conta entrada + saída + cache de cada subagente roteado. É assinatura: o ganho é cota, nêo dinheiro.')
+    linhas.push('Conta entrada + saída + cache de cada subagente roteado. É assinatura: o ganho é cota, não dinheiro.')
   }
   linhas.push('Modelo pedido explicitamente na chamada nunca é trocado.')
   return linhas.join('\n')

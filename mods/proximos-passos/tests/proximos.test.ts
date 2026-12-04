@@ -9,7 +9,7 @@ const COM_TITULO = `Pronto, o build passou e os testes também.
 
 ## Próximos passos
 
-1. Publicar a versêo **1.2.0**
+1. Publicar a versão **1.2.0**
 2. Atualizar o \`README\`
 3. Avisar no canal
 
@@ -27,7 +27,7 @@ const fim = (answer: string) => ({ answer, durationMs: 10, isAborted: false, tur
 
 describe('proximos-passos: leitura do texto', () => {
   test('lista sob título de próximos passos', () => {
-    expect(acharPassos(COM_TITULO)).toEqual(['Publicar a versêo 1.2.0', 'Atualizar o README', 'Avisar no canal'])
+    expect(acharPassos(COM_TITULO)).toEqual(['Publicar a versão 1.2.0', 'Atualizar o README', 'Avisar no canal'])
   })
 
   test('sem título: última lista do texto, com até 2 linhas depois', () => {
@@ -47,14 +47,14 @@ describe('proximos-passos: leitura do texto', () => {
     expect(acharPassos('Só texto, sem lista.')).toEqual([])
   })
 
-  test('limpeza de marcaçêo', () => {
+  test('limpeza de marcação', () => {
     expect(limpar('**Rodar** `npm test`;')).toBe('Rodar npm test')
     expect(limpar('[ ] revisar')).toBe('revisar')
   })
 })
 
-describe('proximos-passos: sessêo', () => {
-  test('depois da resposta mostra até 3 botões; o botêo escreve no prompt', async ($, on) => {
+describe('proximos-passos: sessão', () => {
+  test('depois da resposta mostra até 3 botões; o botão escreve no prompt', async ($, on) => {
     const mundo = mundoDe(on)
     mundo.mensagens = [
       { role: 'user', text: 'faz o build' },
@@ -67,7 +67,7 @@ describe('proximos-passos: sessêo', () => {
     for (const surface of ['terminal', 'desktop'] as const) {
       const ui = await $.ui.mount({ ...FAIXA, plugin: PLUGIN, surface })
       expect(await ui.findAll({ type: 'Button' })).toHaveLength(4)
-      expect((await ui.find({ key: 'passo1' }))?.props.label).toBe('Publicar a versêo 1.2.0')
+      expect((await ui.find({ key: 'passo1' }))?.props.label).toBe('Publicar a versão 1.2.0')
       await ui.unmount()
     }
 
@@ -78,7 +78,7 @@ describe('proximos-passos: sessêo', () => {
     await ui.unmount()
   })
 
-  test('nêo chama o modelo nem roda comando: só lê e preenche', async ($, on) => {
+  test('não chama o modelo nem roda comando: só lê e preenche', async ($, on) => {
     const mundo = mundoDe(on)
     mundo.mensagens = [{ role: 'assistant', text: SEM_TITULO }]
     await $.session.start(SESSAO)
@@ -101,7 +101,7 @@ describe('proximos-passos: sessêo', () => {
     await ui.unmount()
   })
 
-  test('novo pedido esconde a faixa; resposta sem lista nêo mostra nada', async ($, on) => {
+  test('novo pedido esconde a faixa; resposta sem lista não mostra nada', async ($, on) => {
     const mundo = mundoDe(on)
     mundo.mensagens = [{ role: 'assistant', text: SEM_TITULO }]
     await $.session.start(SESSAO)
@@ -116,7 +116,7 @@ describe('proximos-passos: sessêo', () => {
     const ui2 = await $.ui.mount({ ...FAIXA, plugin: PLUGIN, surface: 'terminal' })
     expect(await ui2.find({ type: 'Button' })).toBeUndefined()
     await ui2.unmount()
-    expect((await $.command.run(comando('proximos'))).text).toContain('Nêo achei')
+    expect((await $.command.run(comando('proximos'))).text).toContain('Não achei')
   })
 
   test('sem mensagens no histórico, usa o texto final do turno', async ($, on) => {

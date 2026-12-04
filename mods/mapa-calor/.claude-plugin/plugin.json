@@ -8,7 +8,7 @@
     "ignorar": {
       "type": "string",
       "title": "Pastas ignoradas",
-      "description": "Nomes separados por vírgula que o mapa nêo entra.",
+      "description": "Nomes separados por vírgula que o mapa não entra.",
       "default": ".git,node_modules,.next,dist,build,venv,.venv,__pycache__"
     },
     "profundidade": {

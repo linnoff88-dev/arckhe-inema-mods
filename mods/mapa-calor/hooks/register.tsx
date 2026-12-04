@@ -1,7 +1,7 @@
 // mapa-calor — "onde está o peso deste projeto?"
 // /mapa abre um painel com uma linha por pasta de primeiro nível: barra proporcional
 // e cor pela intensidade. /mapa bytes alterna entre contar arquivos e somar tamanho.
-// Só lê a lista de arquivos (fs.list); nêo abre o conteúdo de nada.
+// Só lê a lista de arquivos (fs.list); não abre o conteúdo de nada.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
@@ -47,7 +47,7 @@ export const barra = (valor: number, maximo: number, largura: number) => {
   return '█'.repeat(Math.min(w, cheias)) + '░'.repeat(Math.max(0, w - cheias))
 }
 
-/** Cor pela intensidade (fraçêo do maior): vermelho, amarelo, verde, ciano. */
+/** Cor pela intensidade (fração do maior): vermelho, amarelo, verde, ciano. */
 export const corDe = (fracao: number) => (fracao >= 0.66 ? 'red' : fracao >= 0.33 ? 'yellow' : fracao >= 0.1 ? 'green' : 'cyan')
 
 const juntar = (pasta: string, nome: string) => (pasta.endsWith('/') ? `${pasta}${nome}` : `${pasta}/${nome}`)
@@ -173,7 +173,7 @@ export const register: Register = (on, options) => {
     if (v === null) {
       return (
         <Box flexDirection="column">
-          <Text dimColor>Ainda nêo li as pastas. Use /mapa.</Text>
+          <Text dimColor>Ainda não li as pastas. Use /mapa.</Text>
         </Box>
       )
     }
@@ -190,7 +190,7 @@ export const register: Register = (on, options) => {
         <Text key="titulo" bold>
           {`Por ${modo === 'bytes' ? 'tamanho' : 'nº de arquivos'} · ${v.totalArquivos} arquivo(s), ${formatarBytes(v.totalBytes)}`}
         </Text>
-        {v.cortado && <Text key="cortado" color="yellow">{`Parei em ${limite} arquivos: os números estêo incompletos.`}</Text>}
+        {v.cortado && <Text key="cortado" color="yellow">{`Parei em ${limite} arquivos: os números estão incompletos.`}</Text>}
         {linhas.length === 0 && <Text key="vazio" dimColor>Nenhuma pasta encontrada.</Text>}
         {linhas.slice(0, cabe).map((l, i) => {
           const valor = valorDe(l, modo)

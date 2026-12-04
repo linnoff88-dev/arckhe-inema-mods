@@ -7,7 +7,7 @@ import type { Mundo } from './mundo'
 
 const bash = (command: string) => ({ tool: 'Bash' as const, command })
 
-/** Mundo onde "build" tem 120 arquivos, o repo tem 2 mudanças e gio existe (ou nêo). */
+/** Mundo onde "build" tem 120 arquivos, o repo tem 2 mudanças e gio existe (ou não). */
 const processos = (mundo: Mundo, opcoes: { gio?: boolean; vazio?: boolean; backupFalha?: boolean } = {}) => {
   mundo.saidaProcesso = argv => {
     const a = argv.join(' ')
@@ -34,7 +34,7 @@ describe('freio-de-mao', () => {
     expect(mundo.comandos).toEqual(['freio'])
   })
 
-  test('comandos comuns e texto entre aspas nêo disparam', async ($, on) => {
+  test('comandos comuns e texto entre aspas não disparam', async ($, on) => {
     const mundo = mundoDe(on)
     processos(mundo)
     let rodou = 0
@@ -62,11 +62,11 @@ describe('freio-de-mao', () => {
     expect(q).toContain('... e mais 5')
     expect(mundo.opcoes[0]).toEqual(['Cancelar', 'Mandar para a lixeira', 'Fazer backup e prosseguir', 'Prosseguir'])
     expect(rodados).toEqual(['rm -rf build'])
-    // a mediçêo nêo apaga nada: nenhum processo com rm
+    // a medição não apaga nada: nenhum processo com rm
     expect(mundo.rodados.some(a => a.join(' ').includes('rm '))).toBe(false)
   })
 
-  test('alvo absoluto que nêo existe: nada a perder, nêo pergunta', async ($, on) => {
+  test('alvo absoluto que não existe: nada a perder, não pergunta', async ($, on) => {
     const mundo = mundoDe(on)
     processos(mundo, { vazio: true })
     on('tool.call', () => ({ result: 'ok', text: 'ok' }))
@@ -83,18 +83,18 @@ describe('freio-de-mao', () => {
     await $.tool.call(bash('rm -rf build'))
     await $.tool.call(bash('git reset --hard'))
     expect(mundo.perguntas.length).toBe(2)
-    expect(mundo.perguntas[0]).toContain('Nêo achei os alvos em /work')
+    expect(mundo.perguntas[0]).toContain('Não achei os alvos em /work')
     expect(mundo.perguntas[1]).toContain('confira se o shell está mesmo nesse repositório')
   })
 
-  test('cd com variável antes: nêo mede e pergunta', async ($, on) => {
+  test('cd com variável antes: não mede e pergunta', async ($, on) => {
     const mundo = mundoDe(on)
     processos(mundo, { vazio: true })
     on('tool.call', () => ({ result: 'ok', text: 'ok' }))
     await $.session.start(SESSAO)
     await $.tool.call(bash('cd $HOME/x && rm -rf build'))
     expect(mundo.perguntas.length).toBe(1)
-    expect(mundo.perguntas[0]).toContain('Nêo sei em que pasta isso roda')
+    expect(mundo.perguntas[0]).toContain('Não sei em que pasta isso roda')
     expect(mundo.rodados.filter(a => a[0] === 'sh')).toEqual([])
   })
 
@@ -113,7 +113,7 @@ describe('freio-de-mao', () => {
     expect(mundo.rodados[0]?.[0]).toBe('sh')
   })
 
-  test('sem tela: padrêo nega', async ($, on) => {
+  test('sem tela: padrão nega', async ($, on) => {
     const mundo = mundoDe(on)
     processos(mundo)
     let rodou = 0
@@ -121,8 +121,8 @@ describe('freio-de-mao', () => {
     await $.session.start(SESSAO)
     const r = await $.tool.call(bash('git reset --hard HEAD~1'))
     expect(rodou).toBe(0)
-    expect(r.deny).toContain('nêo há ninguém na tela')
-    expect(r.deny).toContain('Mudanças nêo commitadas que se perdem: 2 arquivo(s)')
+    expect(r.deny).toContain('não há ninguém na tela')
+    expect(r.deny).toContain('Mudanças não commitadas que se perdem: 2 arquivo(s)')
   })
 
   test('sem tela com sem_tela=permitir: roda', { options: { sem_tela: 'permitir' } }, async ($, on) => {
@@ -172,7 +172,7 @@ describe('freio-de-mao', () => {
     expect(mundo.opcoes[0]).toEqual(['Cancelar', 'Fazer backup e prosseguir', 'Prosseguir'])
     const cp = mundo.rodados.find(a => a[0] === 'sh' && a[2]?.includes('cp -a'))
     expect(cp?.[2]).toContain(`'src/a.ts' 'src/b.ts'`)
-    expect(cp?.[2]).not.toContain('novo.txt') // checkout nêo mexe em nêo rastreado
+    expect(cp?.[2]).not.toContain('novo.txt') // checkout não mexe em não rastreado
     expect(mundo.toasts[0]).toBe('Backup feito em /home/u/.cache/ARCKHÉ-freio/X')
     expect(rodou).toBe(1)
   })
@@ -240,7 +240,7 @@ describe('freio-de-mao', () => {
     },
   )
 
-  test('contas_git: e-mail certo nêo pergunta', { options: { contas_git: ['linnoff88-dev=linnoff88-dev@gmail.com'] } }, async ($, on) => {
+  test('contas_git: e-mail certo não pergunta', { options: { contas_git: ['linnoff88-dev=linnoff88-dev@gmail.com'] } }, async ($, on) => {
     const mundo = mundoDe(on)
     mundo.saidaProcesso = argv => {
       const a = argv.join(' ')
@@ -254,7 +254,7 @@ describe('freio-de-mao', () => {
     expect(mundo.perguntas).toEqual([])
   })
 
-  test('regras puras: detecçêo', () => {
+  test('regras puras: detecção', () => {
     const tipos = (c: string) => analisar(c, '/w').map(p => p.tipo)
     expect(tipos('rm -fr x')).toEqual(['rm'])
     expect(tipos('rm -R x')).toEqual(['rm'])
@@ -279,7 +279,7 @@ describe('freio-de-mao', () => {
     expect(analisar('git -C ../outro reset --hard', '/w/a')[0]?.cwd).toBe('/w/outro')
   })
 
-  test('regras puras: segurança da mediçêo e lixeira', () => {
+  test('regras puras: segurança da medição e lixeira', () => {
     expect(seguroParaShell(['build', '"a b"', '$HOME/x'])).toBe(true)
     expect(seguroParaShell(['$(cat lista)'])).toBe(false)
     expect(seguroParaShell(['`x`'])).toBe(false)

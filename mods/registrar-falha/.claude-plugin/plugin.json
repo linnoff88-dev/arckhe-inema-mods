@@ -1,7 +1,7 @@
 {
   "name": "registrar-falha",
   "version": "0.1.0",
-  "description": "Quando comandos falham no turno, mostra botêo que escreve no prompt o pedido de registrar a falha no FALHAS.md (/falha)",
+  "description": "Quando comandos falham no turno, mostra botão que escreve no prompt o pedido de registrar a falha no FALHAS.md (/falha)",
   "author": { "name": "ARCKHÉ", "email": "linnoff88-dev@gmail.com" },
   "types": "./types/index.d.ts",
   "userConfig": {

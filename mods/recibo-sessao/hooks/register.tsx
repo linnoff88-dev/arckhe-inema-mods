@@ -1,6 +1,6 @@
-// recibo-sessao — "o que o Claude criou ou mudou nesta sessêo?"
+// recibo-sessao — "o que o Claude criou ou mudou nesta sessão?"
 // /recibo abre um painel com a lista; /recibo ultimo mostra só o último turno;
-// /recibo limpar zera. Botêo [abrir pasta] abre a pasta do arquivo no gerenciador.
+// /recibo limpar zera. Botão [abrir pasta] abre a pasta do arquivo no gerenciador.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
@@ -45,7 +45,7 @@ export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'recibo',
-      description: 'Recibo da sessêo: arquivos criados/alterados (args: ultimo | limpar)',
+      description: 'Recibo da sessão: arquivos criados/alterados (args: ultimo | limpar)',
     })
     return next(e)
   })
@@ -87,8 +87,8 @@ export const register: Register = (on, options) => {
       const lista = (await read($, entradas)).filter(i => i.turno === n || i.turno === n - 1)
       return { text: textoDoRecibo(lista, 'Último turno') }
     }
-    await $.ui.open({ id: PAINEL, title: 'Recibo da sessêo' })
-    return { text: textoDoRecibo(await read($, entradas), 'Nesta sessêo') }
+    await $.ui.open({ id: PAINEL, title: 'Recibo da sessão' })
+    return { text: textoDoRecibo(await read($, entradas), 'Nesta sessão') }
   })
 
   on('ui.render', { component: 'Pane', requestId: PAINEL }, async ($, e) => {
@@ -99,7 +99,7 @@ export const register: Register = (on, options) => {
 
     const abrir = async (pasta: string) => {
       const r = await $.process.run([abridor, pasta]).catch(() => undefined)
-      $.ui.toast(r && r.exitCode === 0 ? `Abrindo ${pasta}` : `Nêo consegui abrir ${pasta} com ${abridor}`)
+      $.ui.toast(r && r.exitCode === 0 ? `Abrindo ${pasta}` : `Não consegui abrir ${pasta} com ${abridor}`)
     }
 
     return (

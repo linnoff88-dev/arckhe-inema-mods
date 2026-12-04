@@ -1,4 +1,4 @@
-/** Um próximo passo achado na resposta (o texto que o botêo escreve no prompt). */
+/** Um próximo passo achado na resposta (o texto que o botão escreve no prompt). */
 export type Sugestao = string
 
 declare module 'claude-code' {

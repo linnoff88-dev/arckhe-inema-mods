@@ -14,7 +14,7 @@
     "mostrar_faixa": {
       "type": "boolean",
       "title": "Mostrar faixa acima do prompt",
-      "description": "Além da linha de status (router: sonnet), mostra uma faixa curta acima do prompt com um botêo para desligar.",
+      "description": "Além da linha de status (router: sonnet), mostra uma faixa curta acima do prompt com um botão para desligar.",
       "default": false
     }
   }

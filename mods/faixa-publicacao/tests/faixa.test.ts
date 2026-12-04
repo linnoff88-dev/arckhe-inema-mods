@@ -22,7 +22,7 @@ describe('faixa-publicacao', () => {
     await $.session.start(SESSAO)
     await $.tool.call(bash('git push'))
     expect(mundo.toasts).toEqual([
-      'Push feito em origin/main (github.com/linnoff88-dev/portal). O deploy é automático (Vercel/Pages) — nêo precisa fazer mais nada.',
+      'Push feito em origin/main (github.com/linnoff88-dev/portal). O deploy é automático (Vercel/Pages) — não precisa fazer mais nada.',
     ])
   })
 
@@ -36,7 +36,7 @@ describe('faixa-publicacao', () => {
     expect(mundo.rodados).toEqual([['git', 'remote', 'get-url', 'outro']])
   })
 
-  test('push que falhou nêo mostra nada', async ($, on) => {
+  test('push que falhou não mostra nada', async ($, on) => {
     const mundo = mundoDe(on)
     mundo.saidaProcesso = gitFalso
     on('tool.call', () => ({ isError: true as const, result: 'x', text: 'rejected' }))
@@ -45,7 +45,7 @@ describe('faixa-publicacao', () => {
     expect(mundo.toasts).toEqual([])
   })
 
-  test('outros comandos nêo disparam (git status, echo com "git push")', async ($, on) => {
+  test('outros comandos não disparam (git status, echo com "git push")', async ($, on) => {
     const mundo = mundoDe(on)
     on('tool.call', () => ({ result: 'ok', text: 'ok' }))
     await $.session.start(SESSAO)
@@ -63,7 +63,7 @@ describe('faixa-publicacao', () => {
     await $.session.start(SESSAO)
     await $.tool.call(bash('git push origin main'))
     expect(mundo.toasts.length).toBe(2)
-    expect(mundo.toasts[1]).toContain('ATENÇêO: github.com/linnoff88-dev/portal nêo está em "remotos permitidos"')
+    expect(mundo.toasts[1]).toContain('ATENÇêO: github.com/linnoff88-dev/portal não está em "remotos permitidos"')
   })
 
   test('remoto na lista: sem alerta', { options: { remotos_permitidos: ['linnoff88-dev/'] } }, async ($, on) => {

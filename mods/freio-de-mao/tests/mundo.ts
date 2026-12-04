@@ -1,6 +1,6 @@
 // Mundo em memória por baixo do mod: arquivos, comandos, painéis, toasts, processos,
-// perguntas ($.ui.ask), relógio, store e uso da sessêo.
-// Cópia deste arquivo vai em cada mod (um mod nêo importa nada de fora da própria pasta).
+// perguntas ($.ui.ask), relógio, store e uso da sessão.
+// Cópia deste arquivo vai em cada mod (um mod não importa nada de fora da própria pasta).
 // Base: mods/recibo-sessao/tests/mundo.ts + mocks de ui.ask, session.usage, session.cwd, store.
 import type { On } from 'claude-code'
 import { mock } from 'claude-code/testing'
@@ -56,7 +56,7 @@ export function mundoDe(on: On, arquivos: Record<string, string> = {}, agora = 0
 
   mock.store(on)
   // $.ui.ask chega aqui como tool.call de AskUserQuestion. Registrado antes de qualquer
-  // mock genérico de tool.call do teste, para nêo ser engolido por ele.
+  // mock genérico de tool.call do teste, para não ser engolido por ele.
   on('tool.call', { tool: 'AskUserQuestion' }, ($, e) => {
     const q = e.questions[0]
     const pergunta = q?.question ?? ''

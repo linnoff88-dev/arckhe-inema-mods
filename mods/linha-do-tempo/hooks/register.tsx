@@ -1,6 +1,6 @@
-// linha-do-tempo — "gravador de voo" da sessêo.
+// linha-do-tempo — "gravador de voo" da sessão.
 // Guarda, turno a turno da conversa principal: modelo e esforço (de turn.step),
-// chamadas de ferramenta por tipo, tokens do turno (turn.complete.usage) e duraçêo.
+// chamadas de ferramenta por tipo, tokens do turno (turn.complete.usage) e duração.
 // /timeline abre o painel; /timeline exportar devolve Markdown; /timeline limpar zera.
 import { atom, read, update } from 'claude-code'
 import type { Register, TurnUsage } from 'claude-code'
@@ -66,7 +66,7 @@ export const markdown = (lista: readonly Turno[]) => {
   return [
     `## Linha do tempo (${lista.length} turnos)`,
     '',
-    '| # | pedido | modelo | esforço | passos | ferramentas | entrada | saída | cache lido | cache escrito | duraçêo |',
+    '| # | pedido | modelo | esforço | passos | ferramentas | entrada | saída | cache lido | cache escrito | duração |',
     '|---|---|---|---|---|---|---|---|---|---|---|',
     ...lista.map(
       t =>
@@ -89,7 +89,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'timeline',
-      description: 'Linha do tempo da sessêo, turno a turno (args: exportar | limpar)',
+      description: 'Linha do tempo da sessão, turno a turno (args: exportar | limpar)',
       argumentHint: 'exportar | limpar',
     })
     return next(e)

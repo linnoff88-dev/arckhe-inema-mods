@@ -15,7 +15,7 @@ describe('guarda-colisao', () => {
     expect(mundo.comandos).toEqual(['colisao'])
   })
 
-  test('arquivo antigo (antes da sessêo) nêo dispara', async ($, on) => {
+  test('arquivo antigo (antes da sessão) não dispara', async ($, on) => {
     const mundo = mundoDe(on, { '/work/a.md': 'x' }, AGORA)
     mundo.inicio = INICIO // mtime 1_000 < início
     let rodou = 0
@@ -27,7 +27,7 @@ describe('guarda-colisao', () => {
     expect(mundo.perguntas).toEqual([])
   })
 
-  test('arquivo novo (Write) nêo dispara', async ($, on) => {
+  test('arquivo novo (Write) não dispara', async ($, on) => {
     const mundo = mundoDe(on, {}, AGORA)
     on('tool.call', () => ({ result: 'ok', text: 'ok' }))
     await $.session.start(SESSAO)
@@ -36,7 +36,7 @@ describe('guarda-colisao', () => {
     expect(mundo.perguntas).toEqual([])
   })
 
-  test('mudado fora: pergunta; Prosseguir edita e grava o toque (nêo pergunta de novo)', async ($, on) => {
+  test('mudado fora: pergunta; Prosseguir edita e grava o toque (não pergunta de novo)', async ($, on) => {
     const mundo = mundoDe(on, { '/work/a.md': 'x' }, AGORA)
     mundo.inicio = INICIO
     mundo.arquivos.get('/work/a.md')!.mtime = 200_000
@@ -47,7 +47,7 @@ describe('guarda-colisao', () => {
 
     const r1 = await $.tool.call(edit('/work/a.md'))
     expect(r1.deny).toBeUndefined()
-    expect(mundo.perguntas).toEqual(['a.md foi mudado fora desta sessêo há 10 min. O que fazer?'])
+    expect(mundo.perguntas).toEqual(['a.md foi mudado fora desta sessão há 10 min. O que fazer?'])
     expect(mundo.opcoes[0]).toEqual(['Pular e avisar o modelo', 'Prosseguir', 'Cancelar'])
 
     await $.tool.call(edit('/work/a.md'))
@@ -68,7 +68,7 @@ describe('guarda-colisao', () => {
     expect(r.deny).toContain('cancelado pelo usuário')
   })
 
-  test('dentro da folga de 1 s nêo dispara', async ($, on) => {
+  test('dentro da folga de 1 s não dispara', async ($, on) => {
     const mundo = mundoDe(on, { '/work/a.md': 'x' }, AGORA)
     mundo.inicio = 1_000
     mundo.arquivos.get('/work/a.md')!.mtime = 1_900
@@ -78,7 +78,7 @@ describe('guarda-colisao', () => {
     expect(mundo.perguntas).toEqual([])
   })
 
-  test('Pular: recusa com instruçêo para reler; Read libera a ediçêo seguinte', async ($, on) => {
+  test('Pular: recusa com instrução para reler; Read libera a edição seguinte', async ($, on) => {
     const mundo = mundoDe(on, { '/work/a.md': 'x' }, AGORA)
     mundo.inicio = INICIO
     mundo.arquivos.get('/work/a.md')!.mtime = 200_000
@@ -97,7 +97,7 @@ describe('guarda-colisao', () => {
     expect(mundo.perguntas.length).toBe(1)
   })
 
-  test('sem tela (ask rejeitado): padrêo avisa o modelo', async ($, on) => {
+  test('sem tela (ask rejeitado): padrão avisa o modelo', async ($, on) => {
     const mundo = mundoDe(on, { '/work/a.md': 'x' }, AGORA)
     mundo.inicio = INICIO
     mundo.arquivos.get('/work/a.md')!.mtime = 200_000
@@ -106,7 +106,7 @@ describe('guarda-colisao', () => {
     await $.session.start(SESSAO)
     const r = await $.tool.call(edit('/work/a.md'))
     expect(r.deny).toBeDefined()
-    expect(r.deny).toContain('foi mudado fora desta sessêo')
+    expect(r.deny).toContain('foi mudado fora desta sessão')
     expect(rodou).toBe(0)
   })
 
@@ -122,7 +122,7 @@ describe('guarda-colisao', () => {
     expect(rodou).toBe(1)
   })
 
-  test('caminho ignorado nêo dispara', async ($, on) => {
+  test('caminho ignorado não dispara', async ($, on) => {
     const mundo = mundoDe(on, { '/work/node_modules/x/i.js': 'x', '/work/yarn.lock': 'y' }, AGORA)
     mundo.inicio = INICIO
     for (const f of mundo.arquivos.values()) f.mtime = 200_000

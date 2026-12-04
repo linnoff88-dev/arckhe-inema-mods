@@ -1,6 +1,6 @@
-// Mascaramento de dados sensíveis em texto, para o modo gravaçêo.
-// Funçêo pura, sem dependência do engine: fácil de testar caso a caso.
-// REDUZ o risco, nêo garante: padrêo que a regex nêo conhece passa.
+// Mascaramento de dados sensíveis em texto, para o modo gravação.
+// Função pura, sem dependência do engine: fácil de testar caso a caso.
+// REDUZ o risco, não garante: padrão que a regex não conhece passa.
 
 export type Regra = { nome: string; re: RegExp; troca: string | ((...m: string[]) => string) }
 
@@ -56,12 +56,12 @@ export const REGRAS: Regra[] = [
     re: /(?:\+55[\s-]?\(?\d{2}\)?[\s-]?9?\d{4}[\s-]?\d{4}\b|\(\d{2}\)\s?9?\d{4}[\s-]?\d{4}\b|\b\d{2}\s9\d{4}-\d{4}\b|\b9\d{4}-\d{4}\b)/g,
     troca: '[telefone]',
   },
-  // CPF, CNPJ ou celular com DDD sem pontuaçêo: 11 ou 14 dígitos seguidos.
+  // CPF, CNPJ ou celular com DDD sem pontuação: 11 ou 14 dígitos seguidos.
   // (13 dígitos é carimbo de tempo em milissegundos e fica.)
   { nome: 'digitos', re: /(?<![\d.])(?:\d{14}|\d{11})(?![\d.])/g, troca: '[número oculto]' },
   { nome: 'reais', re: /R\$\s?-?\d[\d.]*(?:,\d+)?/g, troca: 'R$ ***' },
   { nome: 'dolares', re: /US\$\s?-?\d[\d.,]*/g, troca: 'US$ ***' },
-  // $12, $1.50, $1,234 — mas nêo $1 (parâmetro de shell) nem $HOME.
+  // $12, $1.50, $1,234 — mas não $1 (parâmetro de shell) nem $HOME.
   { nome: 'dolar', re: /(?<![A-Za-z0-9$])\$(?:\d{2,}(?:[.,]\d+)*|\d(?:[.,]\d+)+)\b/g, troca: '$***' },
   {
     nome: 'ip',
@@ -76,7 +76,7 @@ export const REGRAS: Regra[] = [
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 // "extras" do /config: lista separada por vírgula. Termo entre barras (/regex/flags) é
-// expressêo regular; o resto é texto literal (sem diferença de maiúsculas). Regex
+// expressão regular; o resto é texto literal (sem diferença de maiúsculas). Regex
 // inválida vira texto literal — nunca derruba o mascaramento.
 export const regrasExtras = (extras: string): Regra[] =>
   extras
@@ -96,7 +96,7 @@ export const regrasExtras = (extras: string): Regra[] =>
       return { nome: `extra${i}`, re: new RegExp(escapar(termo), 'gi'), troca: '[oculto]' }
     })
 
-export const TEXTO_DE_FALHA = '[oculto pelo modo gravaçêo]'
+export const TEXTO_DE_FALHA = '[oculto pelo modo gravação]'
 
 export const mascarar = (texto: string, extras: readonly Regra[] = []): string => {
   if (typeof texto !== 'string' || texto === '') return texto
@@ -106,7 +106,7 @@ export const mascarar = (texto: string, extras: readonly Regra[] = []): string =
       regra.re.lastIndex = 0
       saida = saida.replace(regra.re, regra.troca as (...m: string[]) => string)
     } catch {
-      // Uma regra que falhou nêo pode deixar o texto passar cru: esconde tudo.
+      // Uma regra que falhou não pode deixar o texto passar cru: esconde tudo.
       return TEXTO_DE_FALHA
     }
   }
